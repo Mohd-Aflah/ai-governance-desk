@@ -18,7 +18,7 @@ jobs:
         run: |
           set -o pipefail
           dotnet test --project tests/Governance.Tests | tee result.txt || code=$?
-          summary=$(grep -vE "^ +at |^$" result.txt | tail -120 | cut -c1-240 | head -c 3800)
+          summary=$(grep -vE '^ +at |^$|^info|^ +(Hosting|Content root|Now listening|Application)' result.txt | tail -90 | cut -c1-240 | head -c 3800)
           echo "::notice::${summary//$'\n'/%0A}"
           exit ${code:-0}
       - run: npm ci --ignore-scripts && npm test && npm run build
