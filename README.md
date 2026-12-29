@@ -40,7 +40,7 @@ dotnet test --project tests/Governance.Tests
 cd web && npm install && npm test
 ```
 
-GitHub runs both on every push. All 68 worked cases agree with the outcome worked out beforehand from the article each one names.
+GitHub runs both on every push: 114 C# tests and 15 page tests, all passing on 29 December 2026. Among them, all 68 worked cases agree with the outcome worked out beforehand from the article each one names. GitHub also starts the server and opens its page. Adding a file and refusing an outdated edit were also tried once in Chrome against the running server.
 
 ## How it works
 
@@ -58,7 +58,7 @@ More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 - The worked cases were written by the same person as the rules. They show that the tool follows one reading of the law, not that the reading is right
 - The rules were checked on 29 December 2026 and do not update themselves. The page warns when that check is more than 180 days old
 - EUR-Lex refused automated reading, so the EU texts were read from the Publications Office of the EU, which publishes the same documents. The links go to EUR-Lex
-- Some points are unsettled, such as the start of the high-risk duties outside Sections 1 to 3 of Chapter III, and whether the Indian duties start on 13 or 14 May 2027. They are marked "check with a lawyer" and explained on the page
+- Some points are unsettled, such as the start of the high-risk duties outside Sections 1 to 3 of Chapter III, and whether the Indian duties start on 13 or 14 May 2027. The page explains each one
 - Only the AI Act and the Indian texts above are covered, not the GDPR, copyright, employment or sector law, or the laws of single EU countries
 - It is only as good as the answers. It cannot see the system itself
 - Everyone with a key can read and change every file. There are no roles, and the history can be edited by anyone with access to the database file
