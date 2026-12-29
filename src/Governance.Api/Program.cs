@@ -7,7 +7,9 @@ using Microsoft.Extensions.FileProviders;
 
 const int LargestRequest = 64 * 1024;
 
-var builder = WebApplication.CreateBuilder(args);
+// The settings file lies beside the program, not in the folder that the server is started from.
+var builder = WebApplication.CreateBuilder(
+    new WebApplicationOptions { Args = args, ContentRootPath = AppContext.BaseDirectory });
 builder.WebHost.ConfigureKestrel(kestrel => kestrel.Limits.MaxRequestBodySize = LargestRequest);
 builder.Services.ConfigureHttpJsonOptions(json => UseCoreJson(json.SerializerOptions));
 builder.Services.Configure<RouteHandlerOptions>(routes => routes.ThrowOnBadRequest = false);
