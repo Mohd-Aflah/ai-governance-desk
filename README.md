@@ -40,7 +40,7 @@ dotnet test --project tests/Governance.Tests
 cd web && npm install && npm test
 ```
 
-GitHub runs both on every push. All 61 worked cases agree with the outcome that was worked out from the law beforehand, each naming its article.
+GitHub runs both on every push. All 68 worked cases agree with the outcome worked out beforehand from the article each one names.
 
 ## How it works
 

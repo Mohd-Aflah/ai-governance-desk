@@ -8,7 +8,7 @@ public sealed record Reason(string Question, string Label, string Answer);
 public sealed record Finding(
     string Rule, string Regime, string Kind, Level Level, bool Certain, string Title, string Text, string Cite,
     string Link, DateOnly CheckedOn, IReadOnlyList<Reason> Because,
-    DateOnly? Starts, string? DateNote, string? Fine, string? Lawyer);
+    DateOnly? Starts = null, string? DateNote = null, string? Fine = null, string? Lawyer = null);
 
 /// <summary>
 /// <paramref name="Level"/> is the most serious level that the answers leave possible, and

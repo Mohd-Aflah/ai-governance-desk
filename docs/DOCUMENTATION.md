@@ -58,7 +58,7 @@ A system cannot be deleted. Set its status to retired, so that its history stays
 
 ## A fault that the worked cases found
 
-On the first run, 56 of the 61 worked cases agreed. In the other five, the rating was too high. Questions that were never asked counted as unsure, so a system that makes no content was told it may have to label deep fakes. Skipped questions now count as "no". The expected results were not changed.
+On the first run, 56 of the 61 worked cases written by then agreed. In the other five, the rating was too high. Questions that were never asked counted as unsure, so a system that makes no content was told it may have to label deep fakes. Skipped questions now count as "no". The expected results were not changed. Seven more cases were added later, so that every rule appears in at least one.
 
 ## Support
 
