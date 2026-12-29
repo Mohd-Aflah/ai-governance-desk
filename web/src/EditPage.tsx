@@ -181,7 +181,7 @@ function Conflict({ theirs, onTakeTheirs, onKeepMine }: ConflictProps) {
     <div className="conflict" role="alert">
       <p>
         <strong>Not saved.</strong> {theirs.who} saved version {theirs.version} while you were editing. Look at{' '}
-        <a href={`#/file/${theirs.number}`} target="_blank">
+        <a href={`#/file/${theirs.number}`} target="_blank" rel="opener">
           their version
         </a>{' '}
         first.

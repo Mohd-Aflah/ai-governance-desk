@@ -51,7 +51,7 @@ Send the key in the `X-Api-Key` header. Each save names the version it was based
 | Setting | Meaning |
 |---|---|
 | `GOVERNANCE_API_KEYS` | `name=key;name=key`. The server does not start without it |
-| `GOVERNANCE_DB` | The database file, `governance.db` unless you change it |
+| `GOVERNANCE_DB` | The database file, `src/Governance.Api/governance.db` when you start the server as above |
 | `URLS` | The address, `http://127.0.0.1:5080` unless you change it |
 
 A system cannot be deleted. Set its status to retired, so that its history stays.

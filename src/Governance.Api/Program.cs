@@ -3,11 +3,10 @@ using System.Text.Json;
 using Governance.Api;
 using Governance.Core;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.FileProviders;
 
 const int LargestRequest = 64 * 1024;
 
-// The settings file lies beside the program, not in the folder that the server is started from.
+// The settings and the pages lie beside the program, not in the folder that the server is started from.
 var builder = WebApplication.CreateBuilder(
     new WebApplicationOptions { Args = args, ContentRootPath = AppContext.BaseDirectory });
 builder.WebHost.ConfigureKestrel(kestrel => kestrel.Limits.MaxRequestBodySize = LargestRequest);
@@ -40,11 +39,7 @@ app.Use((context, next) =>
     return next(context);
 });
 
-var pages = Path.Combine(Directory.GetCurrentDirectory(), "web", "dist");
-if (Directory.Exists(pages))
-{
-    app.UseFileServer(new FileServerOptions { FileProvider = new PhysicalFileProvider(pages) });
-}
+app.UseFileServer();
 app.Use(Endpoints.RequireKey);
 app.MapRegister();
 app.Run();

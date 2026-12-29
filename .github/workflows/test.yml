@@ -14,13 +14,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Run the C# tests
+      - name: Run the C# tests and show the counts on the run page
         run: |
           set -o pipefail
-          dotnet test --project tests/Governance.Tests | tee result.txt || code=$?
-          summary=$(grep -vE '^ +at |^$|^info|^ +(Hosting|Content root|Now listening|Application)' result.txt | tail -90 | cut -c1-240 | head -c 3800)
-          echo "::notice::${summary//$'\n'/%0A}"
-          exit ${code:-0}
+          dotnet test --project tests/Governance.Tests | tee result.txt
+          echo "::notice::$(grep -E 'total:|failed:|succeeded:' result.txt | sed 's/\x1b\[m//g' | xargs)"
       - run: npm ci --ignore-scripts && npm test && npm run build
         working-directory: web
       - name: Start the server and open the page
