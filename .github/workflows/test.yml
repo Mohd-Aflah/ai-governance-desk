@@ -17,8 +17,10 @@ jobs:
       - name: Run the C# tests
         run: |
           set -o pipefail
-          dotnet test --project tests/Governance.Tests | tee result.txt
-          echo "::notice::$(grep -E "^ +(total|failed|succeeded):" result.txt | xargs)"
+          dotnet test --project tests/Governance.Tests | tee result.txt || code=$?
+          summary=$(grep -vE "^ +at |^$" result.txt | tail -120 | cut -c1-240 | head -c 3800)
+          echo "::notice::${summary//$'\n'/%0A}"
+          exit ${code:-0}
       - run: npm ci --ignore-scripts && npm test && npm run build
         working-directory: web
       - name: Start the server and open the page
