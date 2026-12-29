@@ -6,7 +6,7 @@ Keep a register of the AI systems in a company, answer a short questionnaire on 
 
 ![AI Governance Desk screenshot](docs/screenshot.png)
 
-**Live demo:** https://mohd-aflah.github.io/ai-governance-desk/
+**Live demo:** https://governance.aflah.xyz/
 
 ## Features
 
@@ -21,7 +21,7 @@ Keep a register of the AI systems in a company, answer a short questionnaire on 
 
 ## Run it
 
-The [live demo](https://mohd-aflah.github.io/ai-governance-desk/) needs no installation. It starts with five invented systems, and your files stay in your browser.
+The [live demo](https://governance.aflah.xyz/) needs no installation. It starts with five invented systems, and your files stay in your browser.
 
 To share one register in a team, you need the .NET 11 SDK and Node.js 24:
 
