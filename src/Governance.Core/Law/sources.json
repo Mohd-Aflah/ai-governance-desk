@@ -1,0 +1,110 @@
+{
+  "checkedOn": "2026-12-29",
+  "sources": [
+    {
+      "id": "ai-act",
+      "title": "Regulation (EU) 2024/1689 (AI Act), consolidated text of 27 July 2026",
+      "publisher": "Publications Office of the European Union",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02024R1689-20260727",
+      "official": true,
+      "note": "This version includes the changes made by Regulation (EU) 2026/1744. Consolidated texts have no legal effect: only the Official Journal does."
+    },
+    {
+      "id": "ai-omnibus",
+      "title": "Regulation (EU) 2026/1744 of 8 July 2026, amending the AI Act",
+      "publisher": "Official Journal of the European Union, 24 July 2026",
+      "url": "https://eur-lex.europa.eu/eli/reg/2026/1744/oj",
+      "official": true,
+      "note": "In force since 27 July 2026. On 29 December 2026 the Publications Office listed no later act amending the AI Act."
+    },
+    {
+      "id": "ai-act-oj",
+      "title": "Regulation (EU) 2024/1689 (AI Act), as first published",
+      "publisher": "Official Journal of the European Union, 12 July 2024",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "official": true,
+      "note": "The authentic text before the 2026 changes."
+    },
+    {
+      "id": "dpdp-act",
+      "title": "Digital Personal Data Protection Act, 2023 (22 of 2023)",
+      "publisher": "Gazette of India, hosted by MeitY",
+      "url": "https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf",
+      "official": true,
+      "note": "Text as passed in August 2023."
+    },
+    {
+      "id": "dpdp-start",
+      "title": "Notification G.S.R. 843(E), which starts the DPDP Act in three steps",
+      "publisher": "Gazette of India, hosted by MeitY",
+      "url": "https://www.meity.gov.in/static/uploads/2025/11/c56ceae6c383460ca69577428d36828b.pdf",
+      "official": true,
+      "note": "Sections 3 to 17 start eighteen months after publication, apart from section 6(9), which starts after one year."
+    },
+    {
+      "id": "dpdp-rules",
+      "title": "Digital Personal Data Protection Rules, 2025, G.S.R. 846(E)",
+      "publisher": "Gazette of India, hosted by MeitY",
+      "url": "https://www.meity.gov.in/static/uploads/2025/11/53450e6e5dc0bfa85ebd78686cadad39.pdf",
+      "official": true,
+      "note": "Dated 13 November 2025. Rules 3 and 5 to 16 start eighteen months after publication."
+    },
+    {
+      "id": "india-guidelines",
+      "title": "India AI Governance Guidelines",
+      "publisher": "MeitY, released through PIB in November 2025",
+      "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc2025115685601.pdf",
+      "official": true,
+      "note": "Voluntary guidance, not law. Part 4 holds the points for industry."
+    },
+    {
+      "id": "pib-dpdp",
+      "title": "PIB explainer on the DPDP Rules, 17 November 2025",
+      "publisher": "Press Information Bureau, Government of India",
+      "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/nov/doc20251117695301.pdf",
+      "official": true,
+      "note": "Gives 14 November 2025 as the notification date, one day later than the date printed on the Rules."
+    },
+    {
+      "id": "dpdp-order",
+      "title": "Brief on the DPDP (Removal of Difficulties) Order, 2026",
+      "publisher": "Data Security Council of India, an industry body",
+      "url": "https://www.dsci.in/files/content/knowledge-centre/2026/brief-on-meity-dpdp-removal-of-difficulties-order-2026.pdf",
+      "official": false,
+      "note": "A second-hand account. The Gazette copy of the order was not found on an official site. It is reported to fix wording in sections 9(1) and 10(2)(c)(ii) and to add no duty."
+    }
+  ],
+  "openPoints": [
+    {
+      "title": "Do the high-risk duties outside Sections 1 to 3 of Chapter III start later too?",
+      "text": "Article 113(c) postpones only Sections 1, 2 and 3 of Chapter III. Registration (Article 49), conformity assessment (Article 43), monitoring (Article 72), incident reports (Article 73) and the right to an explanation (Article 86) sit elsewhere, where the general date of 2 August 2026 applies. They depend on the classification in Article 6, which is postponed, so this tool shows the later date and marks each of them \"check with a lawyer\"."
+    },
+    {
+      "title": "13 or 14 May 2027 for the DPDP duties?",
+      "text": "The Gazette issue is dated 13 November 2025, but its number and digital signature carry 14 November, and PIB also says 14 November. Eighteen months later is 13 or 14 May 2027. This tool shows the earlier day."
+    },
+    {
+      "title": "Could India bring the DPDP date forward?",
+      "text": "Law firms reported in early 2026 that MeitY had proposed shorter periods for some duties. No notification making that change was found on 29 December 2026, so the tool keeps the notified dates. Check the Gazette before relying on them."
+    },
+    {
+      "title": "How wide is the Article 6(3) exemption?",
+      "text": "The article says a system in Annex III is not high-risk when it poses no significant risk, and lists four conditions of which any one is enough. This tool asks for both a listed condition and no material influence on decisions. That is the stricter reading. The Commission's guidelines on Article 6 were found only as a draft of 19 May 2026."
+    },
+    {
+      "title": "Products in Section B of Annex I that also fall under Annex III",
+      "text": "Article 2(2) applies only a few articles to these products. It does not say what happens when the same system is also listed in Annex III. This tool lists the Annex III duties and marks the case \"check with a lawyer\"."
+    }
+  ],
+  "notCovered": [
+    "GDPR and other European data protection law",
+    "National laws of EU countries, including their penalty rules and extra worker protection",
+    "Article 26(10) on searching recorded footage for suspects, and the exceptions in Article 50 for law enforcement",
+    "Article 2(12), which frees open-source systems from some duties when they are not high-risk and not under Articles 5 or 50",
+    "Article 4a on using sensitive data to find bias, and regulatory sandboxes",
+    "The Commission's guidelines and codes of practice, which explain the AI Act but were not used to write these rules",
+    "Other Indian law that can apply to AI, such as the Information Technology Act and its rules, consumer law, copyright and sector rules from RBI, SEBI or IRDAI",
+    "DPDP exemptions for courts, legal claims, preventing offences, mergers and loan defaulters (section 17(1)), for notified startups (section 17(3)) and for notified State bodies (section 17(2)(a))",
+    "The three-year erasure rule for very large online shops, games and social networks (rule 8(1) and the Third Schedule), and consent managers"
+  ]
+}

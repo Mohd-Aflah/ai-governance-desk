@@ -1,0 +1,1662 @@
+{
+  "facts": [
+    {
+      "id": "ai",
+      "when": "what=system or what=both"
+    },
+    {
+      "id": "gpai",
+      "when": "what=model or what=both"
+    },
+    {
+      "id": "scope-eu",
+      "when": "market=eu and not outside=military and not outside=research"
+    },
+    {
+      "id": "eu",
+      "when": "ai and scope-eu"
+    },
+    {
+      "id": "model",
+      "when": "gpai and scope-eu"
+    },
+    {
+      "id": "maker",
+      "when": "eu and (role=provider or role=changed)"
+    },
+    {
+      "id": "reads-emotion",
+      "when": "biometrics=emotion or banned=emotion-work and emotion-exception=yes"
+    },
+    {
+      "id": "identifies",
+      "when": "biometrics=identify or banned=live-identification and live-exception=yes"
+    },
+    {
+      "id": "annex-biometric",
+      "when": "identifies or biometrics=sort-sensitive or reads-emotion"
+    },
+    {
+      "id": "annex-people",
+      "when": "annex3=education or annex3=recruitment or annex3=work or annex3=benefits or annex3=credit or annex3=insurance or annex3=emergency or annex3=policing or annex3=migration or annex3=justice or annex3=elections"
+    },
+    {
+      "id": "annex-other",
+      "when": "annex3=infrastructure or annex-people"
+    },
+    {
+      "id": "annex-listed",
+      "when": "annex-biometric or annex-people"
+    },
+    {
+      "id": "annex",
+      "when": "annex-biometric or annex-other"
+    },
+    {
+      "id": "exempt",
+      "when": "annex and profiling=no and influence=no and (narrow=procedural or narrow=improve or narrow=patterns or narrow=prepare)"
+    },
+    {
+      "id": "high-annex",
+      "when": "eu and annex and not exempt"
+    },
+    {
+      "id": "regulated-product",
+      "when": "product=section-a or product=section-b"
+    },
+    {
+      "id": "safety-part",
+      "when": "third-party=yes and (part=whole or part=safety)"
+    },
+    {
+      "id": "product-a",
+      "when": "eu and product=section-a and safety-part"
+    },
+    {
+      "id": "product-b",
+      "when": "eu and product=section-b and safety-part"
+    },
+    {
+      "id": "high",
+      "when": "high-annex or product-a"
+    },
+    {
+      "id": "generates-any",
+      "when": "generates=media or generates=text"
+    },
+    {
+      "id": "public-services",
+      "when": "body=public or body=public-services"
+    },
+    {
+      "id": "dpdp",
+      "when": "market=india and personal=yes and not data-exempt=public and not data-exempt=research"
+    },
+    {
+      "id": "fiduciary",
+      "when": "dpdp and data-role=decides"
+    },
+    {
+      "id": "dpdp-full",
+      "when": "fiduciary and not data-exempt=offshore"
+    }
+  ],
+  "notes": {
+    "late": "Article 113(c) postpones only Sections 1 to 3 of Chapter III, and this duty sits outside them. It is shown with the later date because it depends on the postponed classification in Article 6. Check the date with a lawyer.",
+    "may-2027": "Eighteen months after publication. Some sources count 14 May 2027."
+  },
+  "fines": {
+    "ban": "Up to EUR 35 million or 7% of worldwide yearly turnover, whichever is higher (Article 99(3)). For small and medium firms, whichever is lower.",
+    "operator": "Up to EUR 15 million or 3% of worldwide yearly turnover, whichever is higher (Article 99(4)). For small and medium firms and small mid-caps, whichever is lower.",
+    "model": "Up to EUR 15 million or 3% of worldwide yearly turnover, whichever is higher, set by the Commission (Article 101).",
+    "india-security": "Up to 250 crore rupees (Schedule, item 1).",
+    "india-breach": "Up to 200 crore rupees (Schedule, item 2).",
+    "india-children": "Up to 200 crore rupees (Schedule, item 3).",
+    "india-significant": "Up to 150 crore rupees (Schedule, item 4).",
+    "india-other": "Up to 50 crore rupees (Schedule, item 7)."
+  },
+  "rules": [
+    {
+      "id": "eu-in-scope",
+      "regime": "eu",
+      "kind": "class",
+      "level": "general",
+      "title": "An AI system within the AI Act",
+      "text": "The AI Act applies to it. If nothing more specific is listed here, only the general duties apply.",
+      "cite": "Articles 2(1) and 3(1)",
+      "source": "ai-act",
+      "anchor": "art_2",
+      "when": "eu",
+      "starts": [
+        {
+          "date": "2025-02-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-not-released",
+      "regime": "eu",
+      "kind": "note",
+      "title": "Not released yet",
+      "text": "Research, testing and development before release are outside the AI Act, except testing in real-world conditions. The duties below begin when the system is sold or put to use in the EU.",
+      "cite": "Article 2(8)",
+      "source": "ai-act",
+      "anchor": "art_2",
+      "when": "scope-eu and release=not-yet",
+      "starts": []
+    },
+    {
+      "id": "eu-literacy",
+      "regime": "eu",
+      "kind": "duty",
+      "title": "Build AI literacy",
+      "text": "Take steps that help staff, and others who run the system for you, to understand AI. Fit them to people's knowledge and to where the system is used. No set level has to be guaranteed.",
+      "cite": "Article 4",
+      "source": "ai-act",
+      "anchor": "art_4",
+      "when": "eu and (maker or role=deployer)",
+      "starts": [
+        {
+          "date": "2025-02-02"
+        }
+      ],
+      "dateNote": "The wording changed on 27 July 2026."
+    },
+    {
+      "id": "eu-ban-manipulate",
+      "regime": "eu",
+      "kind": "class",
+      "level": "prohibited",
+      "title": "Banned: harmful manipulation",
+      "text": "AI that uses hidden, manipulative or deceptive techniques to distort people's choices, in a way that causes or is likely to cause significant harm, must not be sold or used.",
+      "cite": "Article 5(1)(a)",
+      "source": "ai-act",
+      "anchor": "art_5",
+      "when": "eu and banned=manipulate",
+      "starts": [
+        {
+          "date": "2025-02-02"
+        }
+      ],
+      "fine": "ban"
+    },
+    {
+      "id": "eu-ban-exploit",
+      "regime": "eu",
+      "kind": "class",
+      "level": "prohibited",
+      "title": "Banned: exploiting vulnerable people",
+      "text": "AI that takes advantage of age, disability or a social or economic situation, in a way that causes or is likely to cause significant harm, must not be sold or used.",
+      "cite": "Article 5(1)(b)",
+      "source": "ai-act",
+      "anchor": "art_5",
+      "when": "eu and banned=exploit",
+      "starts": [
+        {
+          "date": "2025-02-02"
+        }
+      ],
+      "fine": "ban"
+    },
+    {
+      "id": "eu-ban-intimate",
+      "regime": "eu",
+      "kind": "class",
+      "level": "prohibited",
+      "title": "Banned: intimate images without consent",
+      "text": "AI must not make or alter realistic intimate or sexual material of an identifiable person without explicit consent. For makers this covers systems meant for it, and systems that can readily do it without reasonable safeguards. For users it covers use for that purpose.",
+      "cite": "Article 5(1)(ba) and (1a)",
+      "source": "ai-act",
+      "anchor": "art_5",
+      "when": "eu and banned=intimate",
+      "starts": [
+        {
+          "date": "2026-12-02"
+        }
+      ],
+      "fine": "ban"
+    },
+    {
+      "id": "eu-ban-child-abuse",
+      "regime": "eu",
+      "kind": "class",
+      "level": "prohibited",
+      "title": "Banned: child sexual abuse material",
+      "text": "AI must not make or alter child sexual abuse material. Makers are also caught when the system can readily do so and lacks reasonable safeguards.",
+      "cite": "Article 5(1)(bb) and (1a)",
+      "source": "ai-act",
+      "anchor": "art_5",
+      "when": "eu and banned=child-abuse",
+      "starts": [
+        {
+          "date": "2026-12-02"
+        }
+      ],
+      "fine": "ban"
+    },
+    {
+      "id": "eu-ban-social-score",
+      "regime": "eu",
+      "kind": "class",
+      "level": "prohibited",
+      "title": "Banned: social scoring",
+      "text": "AI must not score people over time on social behaviour or personality when the score leads to unrelated, unjustified or disproportionate bad treatment.",
+      "cite": "Article 5(1)(c)",
+      "source": "ai-act",
+      "anchor": "art_5",
+      "when": "eu and banned=social-score",
+      "starts": [
+        {
+          "date": "2025-02-02"
+        }
+      ],
+      "fine": "ban"
+    },
+    {
+      "id": "eu-ban-predict-crime",
+      "regime": "eu",
+      "kind": "class",
+      "level": "prohibited",
+      "title": "Banned: predicting crime from profiling alone",
+      "text": "AI must not predict that a person will offend only from profiling or personality traits. Support for a human assessment based on objective facts is allowed.",
+      "cite": "Article 5(1)(d)",
+      "source": "ai-act",
+      "anchor": "art_5",
+      "when": "eu and banned=predict-crime",
+      "starts": [
+        {
+          "date": "2025-02-02"
+        }
+      ],
+      "fine": "ban"
+    },
+    {
+      "id": "eu-ban-scrape-faces",
+      "regime": "eu",
+      "kind": "class",
+      "level": "prohibited",
+      "title": "Banned: bulk collection of faces",
+      "text": "AI must not build or extend face recognition databases by untargeted copying from the internet or CCTV.",
+      "cite": "Article 5(1)(e)",
+      "source": "ai-act",
+      "anchor": "art_5",
+      "when": "eu and banned=scrape-faces",
+      "starts": [
+        {
+          "date": "2025-02-02"
+        }
+      ],
+      "fine": "ban"
+    },
+    {
+      "id": "eu-ban-biometric-sorting",
+      "regime": "eu",
+      "kind": "class",
+      "level": "prohibited",
+      "title": "Banned: deducing sensitive traits from biometrics",
+      "text": "AI must not sort individuals by biometric data to deduce race, political opinions, union membership, beliefs, sex life or sexual orientation.",
+      "cite": "Article 5(1)(g)",
+      "source": "ai-act",
+      "anchor": "art_5",
+      "when": "eu and banned=biometric-sorting",
+      "starts": [
+        {
+          "date": "2025-02-02"
+        }
+      ],
+      "fine": "ban"
+    },
+    {
+      "id": "eu-ban-emotion-work",
+      "regime": "eu",
+      "kind": "class",
+      "level": "prohibited",
+      "title": "Banned: reading emotions at work or in education",
+      "text": "AI must not infer people's emotions at work or in education, unless it is there for medical or safety reasons.",
+      "cite": "Article 5(1)(f)",
+      "source": "ai-act",
+      "anchor": "art_5",
+      "when": "eu and banned=emotion-work and not emotion-exception=yes",
+      "starts": [
+        {
+          "date": "2025-02-02"
+        }
+      ],
+      "fine": "ban",
+      "lawyer": "Article 5(1)(f) does not mention biometric data, but the definition of an emotion recognition system in Article 3(39) does. If yours reads only text, ask whether the ban covers it."
+    },
+    {
+      "id": "eu-ban-live-identification",
+      "regime": "eu",
+      "kind": "class",
+      "level": "prohibited",
+      "title": "Banned: live identification for law enforcement",
+      "text": "Law enforcement must not use live, remote biometric identification in public places, outside a few listed purposes.",
+      "cite": "Article 5(1)(h)",
+      "source": "ai-act",
+      "anchor": "art_5",
+      "when": "eu and banned=live-identification and not live-exception=yes",
+      "starts": [
+        {
+          "date": "2025-02-02"
+        }
+      ],
+      "fine": "ban"
+    },
+    {
+      "id": "eu-live-exception",
+      "regime": "eu",
+      "kind": "duty",
+      "level": "high",
+      "title": "Live identification: strict conditions",
+      "text": "Each use needs prior approval by a court or independent authority, a national law that permits it, a fundamental rights assessment and registration in the EU database. Limits on time, place and people apply.",
+      "cite": "Article 5(2) to (7)",
+      "source": "ai-act",
+      "anchor": "art_5",
+      "when": "eu and banned=live-identification and live-exception=yes",
+      "starts": [
+        {
+          "date": "2025-02-02"
+        }
+      ],
+      "lawyer": "This exception is narrow and depends on national law. Do not rely on this tool for it."
+    },
+    {
+      "id": "eu-high-identify",
+      "regime": "eu",
+      "kind": "class",
+      "level": "high",
+      "title": "High-risk: remote biometric identification",
+      "text": "This use is listed in Annex III. It is high-risk unless the exemption in Article 6(3) fits.",
+      "cite": "Article 6(2) and Annex III, point 1(a)",
+      "source": "ai-act",
+      "anchor": "anx_III",
+      "when": "eu and identifies and not exempt",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-high-sorting",
+      "regime": "eu",
+      "kind": "class",
+      "level": "high",
+      "title": "High-risk: sorting people by sensitive characteristics",
+      "text": "This use is listed in Annex III. It is high-risk unless the exemption in Article 6(3) fits.",
+      "cite": "Article 6(2) and Annex III, point 1(b)",
+      "source": "ai-act",
+      "anchor": "anx_III",
+      "when": "eu and biometrics=sort-sensitive and not exempt",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-high-emotion",
+      "regime": "eu",
+      "kind": "class",
+      "level": "high",
+      "title": "High-risk: emotion recognition",
+      "text": "This use is listed in Annex III. It is high-risk unless the exemption in Article 6(3) fits.",
+      "cite": "Article 6(2) and Annex III, point 1(c)",
+      "source": "ai-act",
+      "anchor": "anx_III",
+      "when": "eu and reads-emotion and not exempt",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-high-infrastructure",
+      "regime": "eu",
+      "kind": "class",
+      "level": "high",
+      "title": "High-risk: keeping critical infrastructure safe",
+      "text": "This use is listed in Annex III. It is high-risk unless the exemption in Article 6(3) fits.",
+      "cite": "Article 6(2) and Annex III, point 2",
+      "source": "ai-act",
+      "anchor": "anx_III",
+      "when": "eu and annex3=infrastructure and not exempt",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-high-education",
+      "regime": "eu",
+      "kind": "class",
+      "level": "high",
+      "title": "High-risk: education and training",
+      "text": "This use is listed in Annex III. It is high-risk unless the exemption in Article 6(3) fits.",
+      "cite": "Article 6(2) and Annex III, point 3",
+      "source": "ai-act",
+      "anchor": "anx_III",
+      "when": "eu and annex3=education and not exempt",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-high-recruitment",
+      "regime": "eu",
+      "kind": "class",
+      "level": "high",
+      "title": "High-risk: hiring",
+      "text": "This use is listed in Annex III. It is high-risk unless the exemption in Article 6(3) fits.",
+      "cite": "Article 6(2) and Annex III, point 4(a)",
+      "source": "ai-act",
+      "anchor": "anx_III",
+      "when": "eu and annex3=recruitment and not exempt",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-high-work",
+      "regime": "eu",
+      "kind": "class",
+      "level": "high",
+      "title": "High-risk: managing workers",
+      "text": "This use is listed in Annex III. It is high-risk unless the exemption in Article 6(3) fits.",
+      "cite": "Article 6(2) and Annex III, point 4(b)",
+      "source": "ai-act",
+      "anchor": "anx_III",
+      "when": "eu and annex3=work and not exempt",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-high-benefits",
+      "regime": "eu",
+      "kind": "class",
+      "level": "high",
+      "title": "High-risk: public benefits and services",
+      "text": "This use is listed in Annex III. It is high-risk unless the exemption in Article 6(3) fits.",
+      "cite": "Article 6(2) and Annex III, point 5(a)",
+      "source": "ai-act",
+      "anchor": "anx_III",
+      "when": "eu and annex3=benefits and not exempt",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-high-credit",
+      "regime": "eu",
+      "kind": "class",
+      "level": "high",
+      "title": "High-risk: creditworthiness",
+      "text": "This use is listed in Annex III. It is high-risk unless the exemption in Article 6(3) fits.",
+      "cite": "Article 6(2) and Annex III, point 5(b)",
+      "source": "ai-act",
+      "anchor": "anx_III",
+      "when": "eu and annex3=credit and not exempt",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-high-insurance",
+      "regime": "eu",
+      "kind": "class",
+      "level": "high",
+      "title": "High-risk: life and health insurance",
+      "text": "This use is listed in Annex III. It is high-risk unless the exemption in Article 6(3) fits.",
+      "cite": "Article 6(2) and Annex III, point 5(c)",
+      "source": "ai-act",
+      "anchor": "anx_III",
+      "when": "eu and annex3=insurance and not exempt",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-high-emergency",
+      "regime": "eu",
+      "kind": "class",
+      "level": "high",
+      "title": "High-risk: emergency services",
+      "text": "This use is listed in Annex III. It is high-risk unless the exemption in Article 6(3) fits.",
+      "cite": "Article 6(2) and Annex III, point 5(d)",
+      "source": "ai-act",
+      "anchor": "anx_III",
+      "when": "eu and annex3=emergency and not exempt",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-high-policing",
+      "regime": "eu",
+      "kind": "class",
+      "level": "high",
+      "title": "High-risk: law enforcement",
+      "text": "This use is listed in Annex III. It is high-risk unless the exemption in Article 6(3) fits.",
+      "cite": "Article 6(2) and Annex III, point 6",
+      "source": "ai-act",
+      "anchor": "anx_III",
+      "when": "eu and annex3=policing and not exempt",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-high-migration",
+      "regime": "eu",
+      "kind": "class",
+      "level": "high",
+      "title": "High-risk: migration, asylum and borders",
+      "text": "This use is listed in Annex III. It is high-risk unless the exemption in Article 6(3) fits.",
+      "cite": "Article 6(2) and Annex III, point 7",
+      "source": "ai-act",
+      "anchor": "anx_III",
+      "when": "eu and annex3=migration and not exempt",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-high-justice",
+      "regime": "eu",
+      "kind": "class",
+      "level": "high",
+      "title": "High-risk: justice and dispute resolution",
+      "text": "This use is listed in Annex III. It is high-risk unless the exemption in Article 6(3) fits.",
+      "cite": "Article 6(2) and Annex III, point 8(a)",
+      "source": "ai-act",
+      "anchor": "anx_III",
+      "when": "eu and annex3=justice and not exempt",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-high-elections",
+      "regime": "eu",
+      "kind": "class",
+      "level": "high",
+      "title": "High-risk: elections and voting",
+      "text": "This use is listed in Annex III. It is high-risk unless the exemption in Article 6(3) fits.",
+      "cite": "Article 6(2) and Annex III, point 8(b)",
+      "source": "ai-act",
+      "anchor": "anx_III",
+      "when": "eu and annex3=elections and not exempt",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-high-product-a",
+      "regime": "eu",
+      "kind": "class",
+      "level": "high",
+      "title": "High-risk: part of a regulated product",
+      "text": "The AI is a product, or a safety component of a product, that an independent body must assess under a law in Section A of Annex I.",
+      "cite": "Article 6(1) and Annex I, Section A",
+      "source": "ai-act",
+      "anchor": "art_6",
+      "when": "product-a",
+      "starts": [
+        {
+          "date": "2028-08-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-high-product-b",
+      "regime": "eu",
+      "kind": "class",
+      "level": "high",
+      "title": "High-risk, but governed by the product's own law",
+      "text": "The AI is a product, or a safety component of a product, under a law in Section B of Annex I. Only a few articles of the AI Act apply. The requirements come through the product law instead, for example the Machinery Regulation.",
+      "cite": "Articles 2(2) and 6(1), and Annex I, Section B",
+      "source": "ai-act",
+      "anchor": "art_2",
+      "when": "product-b",
+      "starts": [
+        {
+          "date": "2028-08-02"
+        }
+      ],
+      "lawyer": "Ask which requirements the product law sets, and whether other parts of the AI Act still matter for this system."
+    },
+    {
+      "id": "eu-exempt-provider",
+      "regime": "eu",
+      "kind": "duty",
+      "level": "duties",
+      "title": "Record why it is not high-risk",
+      "text": "The use is in Annex III but appears exempt. Write down the assessment before release, register the system in the EU database and show the assessment to authorities on request.",
+      "cite": "Articles 6(3), 6(4) and 49(2)",
+      "source": "ai-act",
+      "anchor": "art_6",
+      "when": "eu and maker and exempt",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ],
+      "lawyer": "This tool reads the exemption strictly, but it is a judgement about risk. Have it checked."
+    },
+    {
+      "id": "eu-exempt-deployer",
+      "regime": "eu",
+      "kind": "note",
+      "title": "Ask the provider for its assessment",
+      "text": "The use is in Annex III but appears exempt. That judgement belongs to the provider, who must document it. Keep a copy with this file.",
+      "cite": "Article 6(3) and (4)",
+      "source": "ai-act",
+      "anchor": "art_6",
+      "when": "eu and role=deployer and not maker and exempt",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ],
+      "lawyer": "This tool reads the exemption strictly, but it is a judgement about risk. Have it checked."
+    },
+    {
+      "id": "eu-changed",
+      "regime": "eu",
+      "kind": "note",
+      "title": "Changing a system can make you its provider",
+      "text": "If you put your name on a high-risk system, alter it substantially, or give another system a high-risk purpose, you take on the provider's duties. The first provider must help you, unless it clearly ruled out such use.",
+      "cite": "Article 25(1) and (2)",
+      "source": "ai-act",
+      "anchor": "art_25",
+      "when": "high and role=changed",
+      "starts": [
+        {
+          "when": "high-annex",
+          "date": "2027-12-02"
+        },
+        {
+          "when": "product-a",
+          "date": "2028-08-02"
+        }
+      ],
+      "fine": "operator"
+    },
+    {
+      "id": "eu-requirements",
+      "regime": "eu",
+      "kind": "duty",
+      "title": "Build it to the high-risk requirements",
+      "text": "Run a risk management process through its life, use suitable and checked data, keep technical documentation, log events, give clear instructions, allow human oversight, and make it accurate, robust and secure.",
+      "cite": "Articles 8 to 15 and 16(a)",
+      "source": "ai-act",
+      "anchor": "art_9",
+      "when": "high and maker",
+      "starts": [
+        {
+          "when": "high-annex",
+          "date": "2027-12-02"
+        },
+        {
+          "when": "product-a",
+          "date": "2028-08-02"
+        }
+      ],
+      "fine": "operator"
+    },
+    {
+      "id": "eu-quality",
+      "regime": "eu",
+      "kind": "duty",
+      "title": "Run a quality system and keep records",
+      "text": "Have a written quality management system. Keep the documents for 10 years after release and the logs you control for at least six months. Fix, withdraw or recall a system that does not comply.",
+      "cite": "Articles 16 to 20",
+      "source": "ai-act",
+      "anchor": "art_17",
+      "when": "high and maker",
+      "starts": [
+        {
+          "when": "high-annex",
+          "date": "2027-12-02"
+        },
+        {
+          "when": "product-a",
+          "date": "2028-08-02"
+        }
+      ],
+      "fine": "operator"
+    },
+    {
+      "id": "eu-assess-biometric",
+      "regime": "eu",
+      "kind": "duty",
+      "title": "Pass a conformity assessment, possibly by an outside body",
+      "text": "If harmonised standards or common specifications cover the requirements and you applied them in full, you may assess it yourself. Otherwise a notified body must do it. Then sign the EU declaration and add the CE mark.",
+      "cite": "Articles 43(1), 47 and 48",
+      "source": "ai-act",
+      "anchor": "art_43",
+      "when": "high-annex and annex-biometric and not product-a and maker",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ],
+      "fine": "operator",
+      "lawyer": "@late"
+    },
+    {
+      "id": "eu-assess-self",
+      "regime": "eu",
+      "kind": "duty",
+      "title": "Do a conformity assessment yourself",
+      "text": "Check the system against the requirements by internal control, with no outside body. Then sign the EU declaration of conformity and add the CE mark. Repeat it after a substantial change.",
+      "cite": "Articles 43(2) and (4), 47 and 48",
+      "source": "ai-act",
+      "anchor": "art_43",
+      "when": "high-annex and annex-other and not product-a and maker",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ],
+      "fine": "operator",
+      "lawyer": "@late"
+    },
+    {
+      "id": "eu-assess-product",
+      "regime": "eu",
+      "kind": "duty",
+      "title": "Include the AI requirements in the product's assessment",
+      "text": "Follow the conformity assessment set by the product law, and cover the high-risk requirements and quality system in it. This also holds if the system is listed in Annex III.",
+      "cite": "Article 43(3)",
+      "source": "ai-act",
+      "anchor": "art_43",
+      "when": "product-a and maker",
+      "starts": [
+        {
+          "date": "2028-08-02"
+        }
+      ],
+      "fine": "operator",
+      "lawyer": "@late"
+    },
+    {
+      "id": "eu-register",
+      "regime": "eu",
+      "kind": "duty",
+      "title": "Register it in the EU database",
+      "text": "Register your organisation and the system before release. Law enforcement, migration and border systems go in a section that is not public.",
+      "cite": "Article 49(1) and (4)",
+      "source": "ai-act",
+      "anchor": "art_49",
+      "when": "high-annex and annex-listed and maker",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ],
+      "fine": "operator",
+      "lawyer": "@late"
+    },
+    {
+      "id": "eu-register-national",
+      "regime": "eu",
+      "kind": "duty",
+      "title": "Register it with the national authority",
+      "text": "High-risk systems for critical infrastructure are registered nationally, not in the EU database.",
+      "cite": "Article 49(5)",
+      "source": "ai-act",
+      "anchor": "art_49",
+      "when": "high-annex and annex3=infrastructure and maker",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ],
+      "lawyer": "@late"
+    },
+    {
+      "id": "eu-representative",
+      "regime": "eu",
+      "kind": "duty",
+      "title": "Appoint a representative in the EU",
+      "text": "A provider outside the EU must give a written mandate to a representative established in the EU before offering a high-risk system there.",
+      "cite": "Article 22",
+      "source": "ai-act",
+      "anchor": "art_22",
+      "when": "high and maker and based=abroad",
+      "starts": [
+        {
+          "when": "high-annex",
+          "date": "2027-12-02"
+        },
+        {
+          "when": "product-a",
+          "date": "2028-08-02"
+        }
+      ],
+      "fine": "operator"
+    },
+    {
+      "id": "eu-monitor",
+      "regime": "eu",
+      "kind": "duty",
+      "title": "Monitor it after release and report serious incidents",
+      "text": "Collect and review data on how it performs, following a written plan. Report a serious incident within 15 days of learning of it, a death within 10 days, and a widespread or critical infrastructure incident within 2 days.",
+      "cite": "Articles 72 and 73",
+      "source": "ai-act",
+      "anchor": "art_72",
+      "when": "high and maker",
+      "starts": [
+        {
+          "when": "high-annex",
+          "date": "2027-12-02"
+        },
+        {
+          "when": "product-a",
+          "date": "2028-08-02"
+        }
+      ],
+      "lawyer": "@late"
+    },
+    {
+      "id": "eu-use",
+      "regime": "eu",
+      "kind": "duty",
+      "title": "Use it as instructed, with human oversight",
+      "text": "Follow the instructions, give oversight to trained people with authority, and check that input data you control is relevant. Watch how it works, keep its logs for at least six months, and stop and report if it becomes risky.",
+      "cite": "Article 26(1) to (6)",
+      "source": "ai-act",
+      "anchor": "art_26",
+      "when": "high and role=deployer",
+      "starts": [
+        {
+          "when": "high-annex",
+          "date": "2027-12-02"
+        },
+        {
+          "when": "product-a",
+          "date": "2028-08-02"
+        }
+      ],
+      "fine": "operator"
+    },
+    {
+      "id": "eu-tell-workers",
+      "regime": "eu",
+      "kind": "duty",
+      "title": "Tell workers before using it on them",
+      "text": "Employers must inform the affected workers and their representatives before they start to use a high-risk system at work.",
+      "cite": "Article 26(7)",
+      "source": "ai-act",
+      "anchor": "art_26",
+      "when": "high and role=deployer and workplace=yes",
+      "starts": [
+        {
+          "when": "high-annex",
+          "date": "2027-12-02"
+        },
+        {
+          "when": "product-a",
+          "date": "2028-08-02"
+        }
+      ],
+      "fine": "operator"
+    },
+    {
+      "id": "eu-tell-people",
+      "regime": "eu",
+      "kind": "duty",
+      "title": "Tell people that it is used on them",
+      "text": "Inform people when a system listed in Annex III makes, or helps to make, decisions about them.",
+      "cite": "Article 26(11)",
+      "source": "ai-act",
+      "anchor": "art_26",
+      "when": "high-annex and role=deployer and decides=yes",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ],
+      "fine": "operator"
+    },
+    {
+      "id": "eu-register-use",
+      "regime": "eu",
+      "kind": "duty",
+      "title": "Register your use as a public body",
+      "text": "Public authorities, and those acting for them, must register their use in the EU database first. Do not use a system that its provider has not registered.",
+      "cite": "Articles 26(8) and 49(3)",
+      "source": "ai-act",
+      "anchor": "art_49",
+      "when": "high-annex and annex-listed and role=deployer and body=public",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ],
+      "fine": "operator",
+      "lawyer": "@late"
+    },
+    {
+      "id": "eu-rights-assessment",
+      "regime": "eu",
+      "kind": "duty",
+      "title": "Assess the effect on fundamental rights first",
+      "text": "Before first use, describe how and how often it will be used, who is affected, the likely harms, the human oversight and what happens if things go wrong. Send the result to the market surveillance authority.",
+      "cite": "Article 27",
+      "source": "ai-act",
+      "anchor": "art_27",
+      "when": "high-annex and role=deployer and (annex3=credit or annex3=insurance or annex-listed and public-services)",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-explain",
+      "regime": "eu",
+      "kind": "duty",
+      "title": "Explain decisions when people ask",
+      "text": "A person who faces a decision with legal or similarly significant effects, based on the system's output, can ask what part it played and what the main elements of the decision were.",
+      "cite": "Article 86",
+      "source": "ai-act",
+      "anchor": "art_86",
+      "when": "high-annex and annex-listed and role=deployer and decides=yes",
+      "starts": [
+        {
+          "date": "2027-12-02"
+        }
+      ],
+      "lawyer": "@late"
+    },
+    {
+      "id": "eu-importer",
+      "regime": "eu",
+      "kind": "duty",
+      "title": "Importers: check it before it enters the market",
+      "text": "Check that the assessment, documents, CE mark and EU representative are in place. Add your contact details, keep the papers for 10 years, and hold back a system that does not comply.",
+      "cite": "Article 23",
+      "source": "ai-act",
+      "anchor": "art_23",
+      "when": "high and role=importer",
+      "starts": [
+        {
+          "when": "high-annex",
+          "date": "2027-12-02"
+        },
+        {
+          "when": "product-a",
+          "date": "2028-08-02"
+        }
+      ],
+      "fine": "operator"
+    },
+    {
+      "id": "eu-distributor",
+      "regime": "eu",
+      "kind": "duty",
+      "title": "Distributors: check it before passing it on",
+      "text": "Check the CE mark, the EU declaration and the instructions, and that the provider and importer added their details. Hold back a system that does not comply, and act if one is already out.",
+      "cite": "Article 24",
+      "source": "ai-act",
+      "anchor": "art_24",
+      "when": "high and role=distributor",
+      "starts": [
+        {
+          "when": "high-annex",
+          "date": "2027-12-02"
+        },
+        {
+          "when": "product-a",
+          "date": "2028-08-02"
+        }
+      ],
+      "fine": "operator"
+    },
+    {
+      "id": "eu-legacy",
+      "regime": "eu",
+      "kind": "note",
+      "title": "Older systems may be spared",
+      "text": "If this type and model was released before the start date shown for the high-risk duties, they apply only once its design changes significantly after that date. Systems meant for public authorities must comply by 2 August 2030 in any case.",
+      "cite": "Article 111(2)",
+      "source": "ai-act",
+      "anchor": "art_111",
+      "when": "high and not release=not-yet",
+      "starts": [],
+      "lawyer": "Whether a design change is significant is a legal judgement. Keep the release date and a change log."
+    },
+    {
+      "id": "eu-tell-ai",
+      "regime": "eu",
+      "kind": "duty",
+      "level": "duties",
+      "title": "Make clear that people are dealing with AI",
+      "text": "Design it so that people learn, at the latest at first contact, that they are dealing with an AI system.",
+      "cite": "Article 50(1) and (5)",
+      "source": "ai-act",
+      "anchor": "art_50",
+      "when": "eu and maker and interacts=yes",
+      "starts": [
+        {
+          "date": "2026-08-02"
+        }
+      ],
+      "fine": "operator"
+    },
+    {
+      "id": "eu-tell-ai-obvious",
+      "regime": "eu",
+      "kind": "note",
+      "title": "No AI notice needed if it is truly obvious",
+      "text": "The duty to tell people does not apply when a reasonably well-informed and observant person would plainly know. Write down why you think so, since a short notice is the safer course.",
+      "cite": "Article 50(1)",
+      "source": "ai-act",
+      "anchor": "art_50",
+      "when": "eu and maker and interacts=obvious",
+      "starts": [
+        {
+          "date": "2026-08-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-tell-ai-deployer",
+      "regime": "eu",
+      "kind": "note",
+      "title": "Check that the provider's AI notice works",
+      "text": "The duty to tell people that they are dealing with AI rests on the provider. Check that the notice still appears in your setup.",
+      "cite": "Article 50(1)",
+      "source": "ai-act",
+      "anchor": "art_50",
+      "when": "eu and role=deployer and not maker and interacts=yes",
+      "starts": [
+        {
+          "date": "2026-08-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-mark-content",
+      "regime": "eu",
+      "kind": "duty",
+      "level": "duties",
+      "title": "Mark generated content in a machine-readable way",
+      "text": "Mark generated or altered images, sound, video and text so that software can detect it as artificial, as far as is technically feasible.",
+      "cite": "Article 50(2)",
+      "source": "ai-act",
+      "anchor": "art_50",
+      "when": "eu and maker and generates-any and not editing=yes",
+      "starts": [
+        {
+          "when": "release=before-aug-2025 or release=before-aug-2026",
+          "date": "2026-12-02"
+        },
+        {
+          "date": "2026-08-02"
+        }
+      ],
+      "fine": "operator",
+      "dateNote": "Systems released before 2 August 2026 had until 2 December 2026 (Article 111(4))."
+    },
+    {
+      "id": "eu-tell-biometric",
+      "regime": "eu",
+      "kind": "duty",
+      "level": "duties",
+      "title": "Tell people about emotion recognition or biometric sorting",
+      "text": "Inform the people exposed to it that it is in use, and handle their data under European data protection law.",
+      "cite": "Article 50(3)",
+      "source": "ai-act",
+      "anchor": "art_50",
+      "when": "eu and role=deployer and (reads-emotion or biometrics=sort-sensitive or biometrics=sort-other)",
+      "starts": [
+        {
+          "date": "2026-08-02"
+        }
+      ],
+      "fine": "operator"
+    },
+    {
+      "id": "eu-label-deepfake",
+      "regime": "eu",
+      "kind": "duty",
+      "level": "duties",
+      "title": "Label deep fakes",
+      "text": "Say that the content was generated or altered by AI. For clearly artistic, satirical or fictional work, a notice that does not spoil the work is enough.",
+      "cite": "Article 50(4), first paragraph",
+      "source": "ai-act",
+      "anchor": "art_50",
+      "when": "eu and role=deployer and deepfake=yes",
+      "starts": [
+        {
+          "date": "2026-08-02"
+        }
+      ],
+      "fine": "operator"
+    },
+    {
+      "id": "eu-label-text",
+      "regime": "eu",
+      "kind": "duty",
+      "level": "duties",
+      "title": "Label AI text on matters of public interest",
+      "text": "Say that the published text was generated or altered by AI.",
+      "cite": "Article 50(4), second paragraph",
+      "source": "ai-act",
+      "anchor": "art_50",
+      "when": "eu and role=deployer and public-text=unreviewed",
+      "starts": [
+        {
+          "date": "2026-08-02"
+        }
+      ],
+      "fine": "operator"
+    },
+    {
+      "id": "eu-text-reviewed",
+      "regime": "eu",
+      "kind": "note",
+      "title": "No label needed for reviewed text",
+      "text": "The duty to label does not apply because people review the text and someone holds editorial responsibility. Keep a record of the review.",
+      "cite": "Article 50(4), second paragraph",
+      "source": "ai-act",
+      "anchor": "art_50",
+      "when": "eu and role=deployer and public-text=reviewed",
+      "starts": [
+        {
+          "date": "2026-08-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-changed-openness",
+      "regime": "eu",
+      "kind": "note",
+      "title": "Openness duties for a changed system",
+      "text": "Article 25 names you as provider only for high-risk systems. To be safe, this tool also applies the provider's openness duties to a system you changed or put your name on.",
+      "cite": "Articles 3(3), 25(1) and 50",
+      "source": "ai-act",
+      "anchor": "art_25",
+      "when": "eu and role=changed and not role=provider and (interacts=yes or generates-any)",
+      "starts": [],
+      "lawyer": "The text does not settle this point for systems that are not high-risk."
+    },
+    {
+      "id": "eu-model-docs",
+      "regime": "eu",
+      "kind": "duty",
+      "level": "duties",
+      "title": "Document the model",
+      "text": "Keep technical documentation for the AI Office and national authorities. Give developers who build on the model enough information to understand its abilities and limits.",
+      "cite": "Article 53(1)(a) and (b)",
+      "source": "ai-act",
+      "anchor": "art_53",
+      "when": "model and not (open-model=yes and systemic=no)",
+      "starts": [
+        {
+          "when": "release=before-aug-2025",
+          "date": "2027-08-02"
+        },
+        {
+          "date": "2025-08-02"
+        }
+      ],
+      "fine": "model",
+      "dateNote": "The Commission can fine model providers from 2 August 2026 (Article 113(b)). Models released before 2 August 2025 have until 2 August 2027 (Article 111(3))."
+    },
+    {
+      "id": "eu-model-copyright",
+      "regime": "eu",
+      "kind": "duty",
+      "level": "duties",
+      "title": "Respect copyright and publish a training summary",
+      "text": "Have a policy to comply with EU copyright law, including rights holders' opt-outs. Publish a summary of the training content using the AI Office's template. Open-source models must do this too.",
+      "cite": "Article 53(1)(c) and (d)",
+      "source": "ai-act",
+      "anchor": "art_53",
+      "when": "model",
+      "starts": [
+        {
+          "when": "release=before-aug-2025",
+          "date": "2027-08-02"
+        },
+        {
+          "date": "2025-08-02"
+        }
+      ],
+      "fine": "model",
+      "dateNote": "The Commission can fine model providers from 2 August 2026 (Article 113(b)). Models released before 2 August 2025 have until 2 August 2027 (Article 111(3))."
+    },
+    {
+      "id": "eu-model-representative",
+      "regime": "eu",
+      "kind": "duty",
+      "level": "duties",
+      "title": "Appoint a representative in the EU for the model",
+      "text": "A model provider outside the EU must give a written mandate to a representative in the EU before offering the model there.",
+      "cite": "Article 54",
+      "source": "ai-act",
+      "anchor": "art_54",
+      "when": "model and not (open-model=yes and systemic=no) and based=abroad",
+      "starts": [
+        {
+          "when": "release=before-aug-2025",
+          "date": "2027-08-02"
+        },
+        {
+          "date": "2025-08-02"
+        }
+      ],
+      "fine": "model",
+      "dateNote": "The Commission can fine model providers from 2 August 2026 (Article 113(b)). Models released before 2 August 2025 have until 2 August 2027 (Article 111(3))."
+    },
+    {
+      "id": "eu-model-open",
+      "regime": "eu",
+      "kind": "note",
+      "title": "Lighter duties for an open model",
+      "text": "Because the model is open and has no systemic risk, the duties on technical documentation and on an EU representative do not apply.",
+      "cite": "Articles 53(2) and 54(6)",
+      "source": "ai-act",
+      "anchor": "art_53",
+      "when": "model and open-model=yes and systemic=no",
+      "starts": [
+        {
+          "when": "release=before-aug-2025",
+          "date": "2027-08-02"
+        },
+        {
+          "date": "2025-08-02"
+        }
+      ]
+    },
+    {
+      "id": "eu-model-systemic",
+      "regime": "eu",
+      "kind": "duty",
+      "level": "duties",
+      "title": "Manage systemic risk",
+      "text": "Notify the Commission within two weeks. Test the model, including by trying to break it, assess and reduce systemic risks, report serious incidents without delay, and keep the model and its systems secure.",
+      "cite": "Articles 51, 52(1) and 55",
+      "source": "ai-act",
+      "anchor": "art_55",
+      "when": "model and systemic=yes",
+      "starts": [
+        {
+          "when": "release=before-aug-2025",
+          "date": "2027-08-02"
+        },
+        {
+          "date": "2025-08-02"
+        }
+      ],
+      "fine": "model",
+      "dateNote": "The Commission can fine model providers from 2 August 2026 (Article 113(b)). Models released before 2 August 2025 have until 2 August 2027 (Article 111(3))."
+    },
+    {
+      "id": "in-fiduciary",
+      "regime": "dpdp",
+      "kind": "class",
+      "level": "duties",
+      "title": "You are a data fiduciary",
+      "text": "You decide why and how personal data is used, so India's data protection duties rest on you, including for work done by your processors.",
+      "cite": "Sections 2(i), 3, 4 and 8(1)",
+      "source": "dpdp-act",
+      "anchor": "page=3",
+      "when": "fiduciary",
+      "starts": [
+        {
+          "date": "2027-05-13"
+        }
+      ],
+      "dateNote": "@may-2027"
+    },
+    {
+      "id": "in-processor",
+      "regime": "dpdp",
+      "kind": "note",
+      "level": "general",
+      "title": "You are a data processor",
+      "text": "The Act places its duties on the data fiduciary you work for. Expect them to reach you through a contract, which must exist and must require security safeguards.",
+      "cite": "Section 8(1) and (2), and rule 6(1)(f)",
+      "source": "dpdp-act",
+      "anchor": "page=7",
+      "when": "dpdp and data-role=behalf",
+      "starts": [
+        {
+          "date": "2027-05-13"
+        }
+      ],
+      "dateNote": "@may-2027"
+    },
+    {
+      "id": "in-offshore",
+      "regime": "dpdp",
+      "kind": "note",
+      "title": "Lighter duties for offshore work",
+      "text": "The data is about people outside India and is processed under a contract with a foreign client. Only the general responsibility and the duty to keep the data secure apply.",
+      "cite": "Section 17(1)(d)",
+      "source": "dpdp-act",
+      "anchor": "page=11",
+      "when": "fiduciary and data-exempt=offshore",
+      "starts": [
+        {
+          "date": "2027-05-13"
+        }
+      ],
+      "dateNote": "@may-2027"
+    },
+    {
+      "id": "in-public-data",
+      "regime": "dpdp",
+      "kind": "note",
+      "title": "Public data is outside the Act",
+      "text": "The Act does not apply to personal data that the person made public, or that someone had a legal duty to make public. Data that merely appears online does not qualify.",
+      "cite": "Section 3(c)(ii)",
+      "source": "dpdp-act",
+      "anchor": "page=4",
+      "when": "market=india and personal=yes and data-exempt=public",
+      "starts": [
+        {
+          "date": "2027-05-13"
+        }
+      ],
+      "dateNote": "@may-2027"
+    },
+    {
+      "id": "in-research",
+      "regime": "dpdp",
+      "kind": "note",
+      "title": "Research is exempt if it follows the standards",
+      "text": "The Act does not apply to data needed for research, archives or statistics, if it is never used to decide about a person and the Second Schedule's standards are met.",
+      "cite": "Section 17(2)(b) and rule 16",
+      "source": "dpdp-act",
+      "anchor": "page=12",
+      "when": "market=india and personal=yes and data-exempt=research",
+      "starts": [
+        {
+          "date": "2027-05-13"
+        }
+      ],
+      "dateNote": "@may-2027"
+    },
+    {
+      "id": "in-consent",
+      "regime": "dpdp",
+      "kind": "duty",
+      "title": "Give a clear notice and get valid consent",
+      "text": "Before asking, give a separate plain-language notice that lists the data and the purpose. Consent must be free, specific and informed, and as easy to withdraw as to give. Be able to prove both.",
+      "cite": "Sections 5 and 6, and rule 3",
+      "source": "dpdp-rules",
+      "anchor": "page=24",
+      "when": "dpdp-full and basis=consent",
+      "starts": [
+        {
+          "date": "2027-05-13"
+        }
+      ],
+      "fine": "india-other",
+      "dateNote": "@may-2027"
+    },
+    {
+      "id": "in-legitimate",
+      "regime": "dpdp",
+      "kind": "duty",
+      "title": "Match the use to section 7",
+      "text": "Data may be used without consent only for the uses that section 7 lists. Write down which one applies and keep the use within it.",
+      "cite": "Sections 4 and 7",
+      "source": "dpdp-act",
+      "anchor": "page=6",
+      "when": "dpdp-full and basis=legitimate",
+      "starts": [
+        {
+          "date": "2027-05-13"
+        }
+      ],
+      "fine": "india-other",
+      "dateNote": "@may-2027"
+    },
+    {
+      "id": "in-accuracy",
+      "regime": "dpdp",
+      "kind": "duty",
+      "title": "Keep the data complete, accurate and consistent",
+      "text": "This applies when the data is likely to be used for a decision that affects the person, or to be passed to another data fiduciary.",
+      "cite": "Section 8(3)",
+      "source": "dpdp-act",
+      "anchor": "page=7",
+      "when": "dpdp-full",
+      "starts": [
+        {
+          "date": "2027-05-13"
+        }
+      ],
+      "fine": "india-other",
+      "dateNote": "@may-2027"
+    },
+    {
+      "id": "in-security",
+      "regime": "dpdp",
+      "kind": "duty",
+      "title": "Protect the data",
+      "text": "Take reasonable safeguards, at least encryption or masking, access control, access logs, backups and security terms in contracts with processors. Keep the logs for one year.",
+      "cite": "Section 8(5) and rule 6",
+      "source": "dpdp-rules",
+      "anchor": "page=26",
+      "when": "fiduciary",
+      "starts": [
+        {
+          "date": "2027-05-13"
+        }
+      ],
+      "fine": "india-security",
+      "dateNote": "@may-2027"
+    },
+    {
+      "id": "in-breach",
+      "regime": "dpdp",
+      "kind": "duty",
+      "title": "Report data breaches",
+      "text": "Tell the affected people and the Data Protection Board without delay. Send the Board the details within 72 hours of learning of the breach.",
+      "cite": "Section 8(6) and rule 7",
+      "source": "dpdp-rules",
+      "anchor": "page=26",
+      "when": "dpdp-full",
+      "starts": [
+        {
+          "date": "2027-05-13"
+        }
+      ],
+      "fine": "india-breach",
+      "dateNote": "@may-2027"
+    },
+    {
+      "id": "in-erase",
+      "regime": "dpdp",
+      "kind": "duty",
+      "title": "Erase data that is no longer needed",
+      "text": "Erase it when consent is withdrawn or the purpose is over, unless a law requires you to keep it. The Rules also require the data and processing logs to be kept for at least one year first.",
+      "cite": "Section 8(7) and rule 8(3)",
+      "source": "dpdp-rules",
+      "anchor": "page=27",
+      "when": "dpdp-full",
+      "starts": [
+        {
+          "date": "2027-05-13"
+        }
+      ],
+      "fine": "india-other",
+      "dateNote": "@may-2027"
+    },
+    {
+      "id": "in-rights",
+      "regime": "dpdp",
+      "kind": "duty",
+      "title": "Answer people about their data",
+      "text": "Publish a contact and a way to make requests. Let people see, correct, erase and nominate someone for their data, and answer complaints within 90 days at most.",
+      "cite": "Sections 8(9), 8(10) and 11 to 14, and rules 9 and 14",
+      "source": "dpdp-rules",
+      "anchor": "page=29",
+      "when": "dpdp-full",
+      "starts": [
+        {
+          "date": "2027-05-13"
+        }
+      ],
+      "fine": "india-other",
+      "dateNote": "@may-2027"
+    },
+    {
+      "id": "in-abroad",
+      "regime": "dpdp",
+      "kind": "duty",
+      "title": "Check the limits before sending data abroad",
+      "text": "Transfers are allowed unless the government restricts a country, and must meet any requirement it sets about access by foreign states. Check the Gazette for new restrictions.",
+      "cite": "Section 16 and rule 15",
+      "source": "dpdp-rules",
+      "anchor": "page=30",
+      "when": "dpdp-full",
+      "starts": [
+        {
+          "date": "2027-05-13"
+        }
+      ],
+      "fine": "india-other",
+      "dateNote": "@may-2027"
+    },
+    {
+      "id": "in-children",
+      "regime": "dpdp",
+      "kind": "duty",
+      "title": "Get a parent's or guardian's consent",
+      "text": "Get verifiable consent first. Do not track children, watch their behaviour, target adverts at them or use their data in ways likely to harm them.",
+      "cite": "Section 9 and rules 10 to 12",
+      "source": "dpdp-act",
+      "anchor": "page=8",
+      "when": "dpdp-full and children=yes",
+      "starts": [
+        {
+          "date": "2027-05-13"
+        }
+      ],
+      "fine": "india-children",
+      "dateNote": "@may-2027",
+      "lawyer": "The Fourth Schedule frees some health, education and child care uses from parts of this. Check whether yours is one."
+    },
+    {
+      "id": "in-significant",
+      "regime": "dpdp",
+      "kind": "duty",
+      "title": "Extra duties of a significant data fiduciary",
+      "text": "Appoint a data protection officer based in India and an independent data auditor. Do an impact assessment and an audit every 12 months, and check that your algorithms do not endanger people's rights.",
+      "cite": "Section 10 and rule 13",
+      "source": "dpdp-rules",
+      "anchor": "page=29",
+      "when": "dpdp-full and significant=yes",
+      "starts": [
+        {
+          "date": "2027-05-13"
+        }
+      ],
+      "fine": "india-significant",
+      "dateNote": "@may-2027"
+    },
+    {
+      "id": "in-guide-law",
+      "regime": "guidelines",
+      "kind": "guidance",
+      "level": "general",
+      "title": "Follow Indian law and be ready to show it",
+      "text": "Comply with the laws that already apply to AI, such as those on information technology, data protection, copyright and consumers, and be able to show it to regulators.",
+      "cite": "Part 4, guidelines for industry",
+      "source": "india-guidelines",
+      "anchor": "page=44",
+      "when": "market=india and (ai or gpai)",
+      "starts": [
+        {
+          "date": "2025-11-05"
+        }
+      ]
+    },
+    {
+      "id": "in-guide-measures",
+      "regime": "guidelines",
+      "kind": "guidance",
+      "level": "general",
+      "title": "Adopt voluntary safeguards",
+      "text": "Take up principles, codes or standards on privacy, security, fairness, inclusion and transparency, and consider technical tools such as audits and bias detection.",
+      "cite": "Part 4, guidelines for industry",
+      "source": "india-guidelines",
+      "anchor": "page=44",
+      "when": "market=india and (ai or gpai)",
+      "starts": [
+        {
+          "date": "2025-11-05"
+        }
+      ]
+    },
+    {
+      "id": "in-guide-complaints",
+      "regime": "guidelines",
+      "kind": "guidance",
+      "level": "general",
+      "title": "Let people report harm",
+      "text": "Offer a way to report harm caused by the AI, and settle reports within a reasonable time.",
+      "cite": "Part 4, guidelines for industry",
+      "source": "india-guidelines",
+      "anchor": "page=44",
+      "when": "market=india and (ai or gpai)",
+      "starts": [
+        {
+          "date": "2025-11-05"
+        }
+      ]
+    },
+    {
+      "id": "in-guide-report",
+      "regime": "guidelines",
+      "kind": "guidance",
+      "level": "general",
+      "title": "Publish a transparency report",
+      "text": "Assess the risk of harm to people and society in India. Share sensitive details with regulators in confidence instead of publishing them.",
+      "cite": "Part 4, guidelines for industry",
+      "source": "india-guidelines",
+      "anchor": "page=44",
+      "when": "market=india and (ai or gpai)",
+      "starts": [
+        {
+          "date": "2025-11-05"
+        }
+      ]
+    }
+  ]
+}

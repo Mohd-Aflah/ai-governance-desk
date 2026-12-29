@@ -1,0 +1,29 @@
+name: Tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Run the C# tests
+        run: |
+          set -o pipefail
+          dotnet test --project tests/Governance.Tests | tee result.txt
+          echo "::notice::$(grep -E "^ +(total|failed|succeeded):" result.txt | xargs)"
+      - run: npm ci --ignore-scripts && npm test && npm run build
+        working-directory: web
+      - name: Start the server and open the page
+        run: |
+          key=$(openssl rand -hex 16)
+          GOVERNANCE_API_KEYS="ci=$key" dotnet run --project src/Governance.Api &
+          curl --silent --retry 30 --retry-delay 1 --retry-connrefused http://127.0.0.1:5080/ | grep 'AI governance desk'
+          curl --silent --fail -H "X-Api-Key: $key" http://127.0.0.1:5080/api/systems

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="11.0.1" />
+    <ProjectReference Include="../Governance.Core/Governance.Core.csproj" />
+  </ItemGroup>
+</Project>

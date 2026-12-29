@@ -1,0 +1,749 @@
+{
+  "about": "Expected results were written from the legal text listed in the sources, before running the tool on them. \"base\" gives neutral answers; each case overrides some of them.",
+  "bases": {
+    "eu": {
+      "what": ["system"],
+      "market": ["eu"],
+      "outside": ["none"],
+      "release": ["after-aug-2026"],
+      "role": ["deployer"],
+      "based": ["inside"],
+      "banned": ["none"],
+      "biometrics": ["none"],
+      "annex3": ["none"],
+      "product": ["no"],
+      "interacts": ["no"],
+      "generates": ["none"]
+    },
+    "india": {
+      "what": ["system"],
+      "market": ["india"],
+      "personal": ["yes"],
+      "data-exempt": ["none"],
+      "data-role": ["decides"],
+      "basis": ["consent"],
+      "children": ["no"],
+      "significant": ["no"]
+    }
+  },
+  "cases": [
+    {
+      "title": "A company uses AI to screen CVs and rank applicants",
+      "article": "Annex III point 4(a); Articles 6(3), 26, 86 and 113(c)",
+      "why": "Filtering applications is listed, and profiling rules out the exemption. The company only uses the system, so it has the deployer's duties. A private employer outside credit and insurance does not need the Article 27 assessment.",
+      "base": "eu",
+      "answers": {
+        "annex3": ["recruitment"],
+        "profiling": ["yes"],
+        "body": ["private"],
+        "workplace": ["no"],
+        "decides": ["yes"]
+      },
+      "level": "high",
+      "applies": ["eu-high-recruitment", "eu-use", "eu-tell-people", "eu-explain"],
+      "absent": ["eu-rights-assessment", "eu-requirements", "eu-register-use"],
+      "starts": { "eu-high-recruitment": "2027-12-02", "eu-use": "2027-12-02" }
+    },
+    {
+      "title": "A private bank uses a loan scoring model on people",
+      "article": "Annex III point 5(b); Article 27(1)",
+      "why": "Credit scoring of people is listed. Article 27 names deployers of point 5(b) systems directly, so even a private bank needs a fundamental rights assessment.",
+      "base": "eu",
+      "answers": {
+        "annex3": ["credit"],
+        "profiling": ["yes"],
+        "body": ["private"],
+        "workplace": ["no"],
+        "decides": ["yes"]
+      },
+      "level": "high",
+      "applies": ["eu-high-credit", "eu-rights-assessment"],
+      "absent": ["eu-register-use"]
+    },
+    {
+      "title": "A bank uses AI only to detect card fraud",
+      "article": "Annex III point 5(b), exception",
+      "why": "The credit point leaves out systems that detect financial fraud, so nothing in Annex III fits. AI literacy in Article 4 still applies.",
+      "base": "eu",
+      "answers": {},
+      "level": "general",
+      "applies": ["eu-literacy"],
+      "absent": ["eu-high-credit", "eu-use"],
+      "starts": { "eu-literacy": "2025-02-02" }
+    },
+    {
+      "title": "A firm sells a customer support chatbot",
+      "article": "Article 50(1) and Article 113",
+      "why": "The provider must make sure people know that they are dealing with AI. The duty has applied since 2 August 2026.",
+      "base": "eu",
+      "answers": { "role": ["provider"], "interacts": ["yes"] },
+      "level": "duties",
+      "applies": ["eu-tell-ai"],
+      "absent": ["eu-mark-content", "eu-use"],
+      "starts": { "eu-tell-ai": "2026-08-02" }
+    },
+    {
+      "title": "A shop uses a chatbot that another firm built",
+      "article": "Article 50(1)",
+      "why": "Article 50(1) places the duty on the provider, not on the shop.",
+      "base": "eu",
+      "answers": { "interacts": ["yes"] },
+      "level": "general",
+      "applies": ["eu-tell-ai-deployer"],
+      "absent": ["eu-tell-ai"]
+    },
+    {
+      "title": "A provider's assistant is plainly AI to anyone who uses it",
+      "article": "Article 50(1), exception",
+      "why": "The duty does not apply when it is obvious to a reasonably well-informed and observant person.",
+      "base": "eu",
+      "answers": { "role": ["provider"], "interacts": ["obvious"] },
+      "level": "general",
+      "applies": ["eu-tell-ai-obvious"],
+      "absent": ["eu-tell-ai"]
+    },
+    {
+      "title": "A call centre reads its workers' emotions from their voices",
+      "article": "Article 5(1)(f)",
+      "why": "Inferring emotions at work is banned unless it is for medical or safety reasons.",
+      "base": "eu",
+      "answers": {
+        "banned": ["emotion-work"],
+        "emotion-exception": ["no"],
+        "biometrics": ["emotion"],
+        "profiling": ["yes"],
+        "body": ["private"],
+        "workplace": ["yes"],
+        "decides": ["no"]
+      },
+      "level": "prohibited",
+      "applies": ["eu-ban-emotion-work"],
+      "starts": { "eu-ban-emotion-work": "2025-02-02" }
+    },
+    {
+      "title": "Voice analysis warns when an air traffic controller is distressed, for safety only",
+      "article": "Article 5(1)(f), exception; Annex III point 1(c); Article 50(3)",
+      "why": "Safety reasons lift the ban, but emotion recognition is still listed as high-risk, and the people exposed must be told.",
+      "base": "eu",
+      "answers": {
+        "banned": ["emotion-work"],
+        "emotion-exception": ["yes"],
+        "biometrics": ["emotion"],
+        "profiling": ["yes"],
+        "body": ["private"],
+        "workplace": ["yes"],
+        "decides": ["no"]
+      },
+      "level": "high",
+      "applies": ["eu-high-emotion", "eu-tell-biometric", "eu-tell-workers"],
+      "absent": ["eu-ban-emotion-work", "eu-tell-people"]
+    },
+    {
+      "title": "A platform scores tenants on their social behaviour and blocks low scorers from unrelated services",
+      "article": "Article 5(1)(c)(i)",
+      "why": "The score leads to bad treatment in a context unrelated to where the data came from.",
+      "base": "eu",
+      "answers": { "banned": ["social-score"] },
+      "level": "prohibited",
+      "applies": ["eu-ban-social-score"]
+    },
+    {
+      "title": "An app undresses people in photos without their consent",
+      "article": "Article 5(1)(ba) and (1a); Article 113(a)",
+      "why": "The 2026 amendment added this ban. It applies from 2 December 2026, later than the first bans.",
+      "base": "eu",
+      "answers": { "role": ["provider"], "banned": ["intimate"], "generates": ["media"], "editing": ["no"] },
+      "level": "prohibited",
+      "applies": ["eu-ban-intimate"],
+      "starts": { "eu-ban-intimate": "2026-12-02" }
+    },
+    {
+      "title": "An open image model can readily make child abuse images and has no safeguards",
+      "article": "Article 5(1)(bb) and (1a)(a)(ii); Article 113(a)",
+      "why": "Offering a system is banned when such output is foreseeable and repeatable and reasonable safeguards are missing.",
+      "base": "eu",
+      "answers": { "role": ["provider"], "banned": ["child-abuse"], "generates": ["media"], "editing": ["no"] },
+      "level": "prohibited",
+      "applies": ["eu-ban-child-abuse"],
+      "starts": { "eu-ban-child-abuse": "2026-12-02" }
+    },
+    {
+      "title": "A firm copies faces from social networks to build a search database",
+      "article": "Article 5(1)(e)",
+      "why": "Untargeted copying of faces from the internet to build a recognition database is banned.",
+      "base": "eu",
+      "answers": { "role": ["provider"], "banned": ["scrape-faces"] },
+      "level": "prohibited",
+      "applies": ["eu-ban-scrape-faces"]
+    },
+    {
+      "title": "A tool predicts who will offend from personality traits alone",
+      "article": "Article 5(1)(d)",
+      "why": "A risk assessment based only on profiling or personality is banned.",
+      "base": "eu",
+      "answers": { "banned": ["predict-crime"] },
+      "level": "prohibited",
+      "applies": ["eu-ban-predict-crime"]
+    },
+    {
+      "title": "A camera network sorts passers-by by presumed religion",
+      "article": "Article 5(1)(g)",
+      "why": "Deducing religion from biometric data about individuals is banned.",
+      "base": "eu",
+      "answers": {
+        "banned": ["biometric-sorting"],
+        "biometrics": ["sort-sensitive"],
+        "profiling": ["yes"],
+        "body": ["private"],
+        "workplace": ["no"],
+        "decides": ["no"]
+      },
+      "level": "prohibited",
+      "applies": ["eu-ban-biometric-sorting"]
+    },
+    {
+      "title": "A game pushes older players in financial trouble into harmful spending",
+      "article": "Article 5(1)(b)",
+      "why": "It uses age and economic situation to distort behaviour in a way likely to cause significant harm.",
+      "base": "eu",
+      "answers": { "banned": ["exploit"] },
+      "level": "prohibited",
+      "applies": ["eu-ban-exploit"],
+      "absent": ["eu-ban-manipulate"]
+    },
+    {
+      "title": "Police support tool for reoffending risk that also uses verified facts of the case",
+      "article": "Annex III point 6(d); Articles 26(8), 27 and 49(3)",
+      "why": "It does not rest on profiling alone, so it is high-risk instead of banned. A police force is a public body, so it must register its use and assess fundamental rights.",
+      "base": "eu",
+      "answers": {
+        "annex3": ["policing"],
+        "profiling": ["yes"],
+        "body": ["public"],
+        "workplace": ["no"],
+        "decides": ["yes"]
+      },
+      "level": "high",
+      "applies": ["eu-high-policing", "eu-register-use", "eu-rights-assessment"],
+      "absent": ["eu-ban-predict-crime"]
+    },
+    {
+      "title": "Police scan a square live, without any of the listed purposes",
+      "article": "Article 5(1)(h)",
+      "why": "Live remote identification for law enforcement is banned outside the listed purposes.",
+      "base": "eu",
+      "answers": {
+        "banned": ["live-identification"],
+        "live-exception": ["no"],
+        "biometrics": ["identify"],
+        "profiling": ["no"],
+        "influence": ["yes"],
+        "body": ["public"],
+        "workplace": ["no"],
+        "decides": ["yes"]
+      },
+      "level": "prohibited",
+      "applies": ["eu-ban-live-identification"],
+      "absent": ["eu-live-exception"]
+    },
+    {
+      "title": "Police look live for an abducted child, with a court's approval under national law",
+      "article": "Article 5(1)(h)(i) and 5(2) to (7); Annex III point 1(a)",
+      "why": "The targeted search for an abduction victim is a listed purpose. The system stays high-risk as remote biometric identification.",
+      "base": "eu",
+      "answers": {
+        "banned": ["live-identification"],
+        "live-exception": ["yes"],
+        "biometrics": ["identify"],
+        "profiling": ["no"],
+        "influence": ["yes"],
+        "body": ["public"],
+        "workplace": ["no"],
+        "decides": ["yes"]
+      },
+      "level": "high",
+      "applies": ["eu-live-exception", "eu-high-identify"],
+      "absent": ["eu-ban-live-identification"]
+    },
+    {
+      "title": "Staff unlock a door by matching their face to their own badge photo",
+      "article": "Annex III point 1(a), second sentence",
+      "why": "One-to-one verification that a person is who they claim to be is left out of the biometrics point.",
+      "base": "eu",
+      "answers": { "biometrics": ["verify"] },
+      "level": "general",
+      "absent": ["eu-high-identify", "eu-tell-biometric"]
+    },
+    {
+      "title": "AI in a medical scanner that a notified body must assess",
+      "article": "Article 6(1); Annex I Section A point 11; Articles 43(3), 49(1) and 113(c)(ii)",
+      "why": "Medical devices are in Section A. The duties start on 2 August 2028 and the AI check joins the device's own assessment. Article 49(1) covers Annex III systems only, so there is no EU database entry.",
+      "base": "eu",
+      "answers": { "role": ["provider"], "product": ["section-a"], "third-party": ["yes"], "part": ["whole"] },
+      "level": "high",
+      "applies": ["eu-high-product-a", "eu-requirements", "eu-assess-product"],
+      "absent": ["eu-assess-self", "eu-register"],
+      "starts": { "eu-high-product-a": "2028-08-02", "eu-requirements": "2028-08-02" }
+    },
+    {
+      "title": "AI safety stop in a machine under the Machinery Regulation",
+      "article": "Annex I Section B point 21; Articles 2(2) and 6(1)",
+      "why": "The 2026 amendment moved machinery to Section B. Article 2(2) then applies only Articles 6(1), 60a and 102 to 112, so the provider duties of Article 16 do not apply directly.",
+      "base": "eu",
+      "answers": { "role": ["provider"], "product": ["section-b"], "third-party": ["yes"], "part": ["safety"] },
+      "level": "high",
+      "applies": ["eu-high-product-b"],
+      "absent": ["eu-high-product-a", "eu-requirements", "eu-assess-product"]
+    },
+    {
+      "title": "AI in a lift that only predicts which floor will be busy",
+      "article": "Article 6(1a)",
+      "why": "Performance or convenience features with no safety part are not safety components.",
+      "base": "eu",
+      "answers": { "role": ["provider"], "product": ["section-a"], "third-party": ["yes"], "part": ["comfort"] },
+      "level": "general",
+      "absent": ["eu-high-product-a"]
+    },
+    {
+      "title": "AI that tunes a gas boiler for comfort, where a fault could cause a leak",
+      "article": "Article 6(1b)",
+      "why": "If failure would endanger health and safety, it counts as a safety component whatever its purpose.",
+      "base": "eu",
+      "answers": { "role": ["provider"], "product": ["section-a"], "third-party": ["yes"], "part": ["safety"] },
+      "level": "high",
+      "applies": ["eu-high-product-a"]
+    },
+    {
+      "title": "A smart radio assessed by an outside body only for radio interference",
+      "article": "Article 6(1c)",
+      "why": "An assessment required only for risks other than health and safety does not meet the test in Article 6(1)(b).",
+      "base": "eu",
+      "answers": { "role": ["provider"], "product": ["section-a"], "third-party": ["no"] },
+      "level": "general",
+      "absent": ["eu-high-product-a"]
+    },
+    {
+      "title": "A tool turns CVs into one file format and does nothing else",
+      "article": "Articles 6(3)(a), 6(4) and 49(2)",
+      "why": "It performs a narrow procedural task, does not influence the choice and does not profile. The provider must still document this and register the system.",
+      "base": "eu",
+      "answers": {
+        "role": ["provider"],
+        "annex3": ["recruitment"],
+        "profiling": ["no"],
+        "influence": ["no"],
+        "narrow": ["procedural"]
+      },
+      "level": "duties",
+      "applies": ["eu-exempt-provider"],
+      "absent": ["eu-high-recruitment", "eu-requirements"],
+      "starts": { "eu-exempt-provider": "2027-12-02" }
+    },
+    {
+      "title": "The same kind of tool, but it also profiles applicants",
+      "article": "Article 6(3), last paragraph",
+      "why": "An Annex III system that profiles people is always high-risk, whatever task it performs.",
+      "base": "eu",
+      "answers": {
+        "role": ["provider"],
+        "annex3": ["recruitment"],
+        "profiling": ["yes"],
+        "influence": ["no"],
+        "narrow": ["procedural"]
+      },
+      "level": "high",
+      "applies": ["eu-high-recruitment", "eu-requirements", "eu-register"],
+      "absent": ["eu-exempt-provider"]
+    },
+    {
+      "title": "A hospital buys a tool that tidies already finished triage notes",
+      "article": "Article 6(3)(b) and (4)",
+      "why": "Improving a finished human task meets a condition. The provider makes and documents that assessment, so the hospital should ask for it.",
+      "base": "eu",
+      "answers": { "annex3": ["emergency"], "profiling": ["no"], "influence": ["no"], "narrow": ["improve"] },
+      "level": "general",
+      "applies": ["eu-exempt-deployer"],
+      "absent": ["eu-high-emergency", "eu-exempt-provider", "eu-use"]
+    },
+    {
+      "title": "Nobody knows whether the grading aid influences the marks",
+      "article": "Annex III point 3(b); Article 6(3)",
+      "why": "The exemption needs proof that decisions are not influenced. Without it the system may be high-risk, so it needs review.",
+      "base": "eu",
+      "answers": {
+        "annex3": ["education"],
+        "profiling": ["no"],
+        "influence": ["unsure"],
+        "narrow": ["prepare"],
+        "body": ["public"],
+        "workplace": ["no"],
+        "decides": ["yes"]
+      },
+      "level": "high",
+      "confirmed": "general",
+      "needsReview": true,
+      "possible": ["eu-high-education", "eu-use", "eu-rights-assessment"]
+    },
+    {
+      "title": "A reseller puts its own name on another firm's hiring system",
+      "article": "Article 25(1)(a)",
+      "why": "Putting your name on a high-risk system makes you its provider, with the duties of Article 16.",
+      "base": "eu",
+      "answers": { "role": ["changed"], "annex3": ["recruitment"], "profiling": ["yes"] },
+      "level": "high",
+      "applies": ["eu-changed", "eu-requirements", "eu-quality", "eu-assess-self"],
+      "absent": ["eu-use"]
+    },
+    {
+      "title": "An Indian company sells a hiring system in the EU",
+      "article": "Articles 2(1)(a), 22 and 43(2)",
+      "why": "A provider is covered wherever it is based. From outside the EU it must appoint a representative there. Points 2 to 8 of Annex III use internal control.",
+      "base": "eu",
+      "answers": { "role": ["provider"], "based": ["abroad"], "annex3": ["recruitment"], "profiling": ["yes"] },
+      "level": "high",
+      "applies": ["eu-representative", "eu-assess-self", "eu-register"],
+      "absent": ["eu-assess-biometric", "eu-register-national"]
+    },
+    {
+      "title": "A public water company runs AI that keeps pressure safe",
+      "article": "Annex III point 2; Articles 27(1), 49(5) and 86(1)",
+      "why": "Critical infrastructure is registered nationally. Article 27 and Article 86 both leave point 2 out.",
+      "base": "eu",
+      "answers": {
+        "role": ["provider", "deployer"],
+        "annex3": ["infrastructure"],
+        "profiling": ["no"],
+        "influence": ["yes"],
+        "body": ["public"],
+        "workplace": ["no"],
+        "decides": ["no"]
+      },
+      "level": "high",
+      "applies": ["eu-high-infrastructure", "eu-register-national", "eu-use"],
+      "absent": ["eu-register", "eu-register-use", "eu-rights-assessment", "eu-explain"]
+    },
+    {
+      "title": "A firm builds a system that recognises shoppers' emotions",
+      "article": "Annex III point 1(c); Article 43(1)",
+      "why": "Shops are not workplaces or schools for the shoppers, so it is high-risk, not banned. Biometric systems need a notified body unless harmonised standards were fully applied.",
+      "base": "eu",
+      "answers": { "role": ["provider"], "biometrics": ["emotion"], "profiling": ["yes"] },
+      "level": "high",
+      "applies": ["eu-high-emotion", "eu-assess-biometric", "eu-register"],
+      "absent": ["eu-assess-self", "eu-ban-emotion-work"]
+    },
+    {
+      "title": "An insurer prices life insurance with AI",
+      "article": "Annex III point 5(c); Articles 26(11) and 27(1)",
+      "why": "Life and health insurance pricing for people is listed, and Article 27 names this point directly.",
+      "base": "eu",
+      "answers": {
+        "annex3": ["insurance"],
+        "profiling": ["yes"],
+        "body": ["private"],
+        "workplace": ["no"],
+        "decides": ["yes"]
+      },
+      "level": "high",
+      "applies": ["eu-high-insurance", "eu-rights-assessment", "eu-tell-people"]
+    },
+    {
+      "title": "A town uses AI to check who may receive housing benefit",
+      "article": "Annex III point 5(a); Articles 26(8), 27 and 49(3)",
+      "why": "Eligibility for public benefits is listed. A public deployer registers its use and assesses fundamental rights.",
+      "base": "eu",
+      "answers": {
+        "annex3": ["benefits"],
+        "profiling": ["yes"],
+        "body": ["public"],
+        "workplace": ["no"],
+        "decides": ["yes"]
+      },
+      "level": "high",
+      "applies": ["eu-high-benefits", "eu-register-use", "eu-rights-assessment"]
+    },
+    {
+      "title": "A warehouse assigns shifts by watching each worker's behaviour",
+      "article": "Annex III point 4(b); Article 26(7)",
+      "why": "Allocating tasks by individual behaviour is listed. An employer must tell workers and their representatives first.",
+      "base": "eu",
+      "answers": {
+        "annex3": ["work"],
+        "profiling": ["yes"],
+        "body": ["private"],
+        "workplace": ["yes"],
+        "decides": ["yes"]
+      },
+      "level": "high",
+      "applies": ["eu-high-work", "eu-tell-workers"],
+      "absent": ["eu-rights-assessment"]
+    },
+    {
+      "title": "A campaign tool writes messages meant to change how people vote",
+      "article": "Annex III point 8(b)",
+      "why": "Voters see its output, so the exception for back-office campaign tools does not help.",
+      "base": "eu",
+      "answers": {
+        "role": ["provider"],
+        "annex3": ["elections"],
+        "profiling": ["yes"],
+        "generates": ["text"],
+        "editing": ["no"]
+      },
+      "level": "high",
+      "applies": ["eu-high-elections", "eu-mark-content"]
+    },
+    {
+      "title": "One firm imports a high-risk system and also distributes it",
+      "article": "Articles 23 and 24",
+      "why": "Importers and distributors have their own checks. They are not providers unless they rebrand or change it.",
+      "base": "eu",
+      "answers": { "role": ["importer", "distributor"], "annex3": ["credit"], "profiling": ["yes"] },
+      "level": "high",
+      "applies": ["eu-importer", "eu-distributor"],
+      "absent": ["eu-requirements", "eu-use", "eu-literacy"]
+    },
+    {
+      "title": "A hiring system already on the market before the high-risk rules start",
+      "article": "Article 111(2)",
+      "why": "The rules reach it only if its design changes significantly later. That is relief from duties, not a lower risk class.",
+      "base": "eu",
+      "answers": {
+        "role": ["provider"],
+        "release": ["before-aug-2026"],
+        "annex3": ["recruitment"],
+        "profiling": ["yes"]
+      },
+      "level": "high",
+      "applies": ["eu-legacy", "eu-high-recruitment"],
+      "absent": ["eu-not-released"]
+    },
+    {
+      "title": "A hiring system still in development",
+      "article": "Article 2(8)",
+      "why": "Development before release is outside the Act, so the duties wait. The class still tells the team what to prepare.",
+      "base": "eu",
+      "answers": { "role": ["provider"], "release": ["not-yet"], "annex3": ["recruitment"], "profiling": ["yes"] },
+      "level": "high",
+      "applies": ["eu-not-released"],
+      "absent": ["eu-legacy"]
+    },
+    {
+      "title": "An image generator released in 2025",
+      "article": "Articles 50(2) and 111(4)",
+      "why": "Systems on the market before 2 August 2026 had until 2 December 2026 to mark their output.",
+      "base": "eu",
+      "answers": { "role": ["provider"], "release": ["before-aug-2026"], "generates": ["media"], "editing": ["no"] },
+      "level": "duties",
+      "applies": ["eu-mark-content"],
+      "starts": { "eu-mark-content": "2026-12-02" }
+    },
+    {
+      "title": "An image generator released in October 2026",
+      "article": "Articles 50(2) and 113",
+      "why": "The extra time was only for systems released before 2 August 2026.",
+      "base": "eu",
+      "answers": { "role": ["provider"], "generates": ["media"], "editing": ["no"] },
+      "level": "duties",
+      "applies": ["eu-mark-content"],
+      "starts": { "eu-mark-content": "2026-08-02" }
+    },
+    {
+      "title": "A spelling and grammar checker",
+      "article": "Article 50(2), exception",
+      "why": "Help with standard editing that does not substantially alter the text needs no marking.",
+      "base": "eu",
+      "answers": { "role": ["provider"], "generates": ["text"], "editing": ["yes"] },
+      "level": "general",
+      "absent": ["eu-mark-content"]
+    },
+    {
+      "title": "An agency makes a realistic video of a politician who never said those words",
+      "article": "Article 50(4), first paragraph",
+      "why": "It resembles a real person and would falsely appear genuine, so the deployer must say that it is artificial.",
+      "base": "eu",
+      "answers": { "generates": ["media"], "deepfake": ["yes"] },
+      "level": "duties",
+      "applies": ["eu-label-deepfake"],
+      "absent": ["eu-mark-content"],
+      "starts": { "eu-label-deepfake": "2026-08-02" }
+    },
+    {
+      "title": "A news site publishes AI articles that nobody checks",
+      "article": "Article 50(4), second paragraph",
+      "why": "The text informs the public on matters of public interest and has no human review.",
+      "base": "eu",
+      "answers": { "generates": ["text"], "public-text": ["unreviewed"] },
+      "level": "duties",
+      "applies": ["eu-label-text"]
+    },
+    {
+      "title": "A news site whose editor reviews and answers for AI drafts",
+      "article": "Article 50(4), second paragraph, exception",
+      "why": "Human review together with editorial responsibility lifts the duty to label.",
+      "base": "eu",
+      "answers": { "generates": ["text"], "public-text": ["reviewed"] },
+      "level": "general",
+      "applies": ["eu-text-reviewed"],
+      "absent": ["eu-label-text"]
+    },
+    {
+      "title": "A company releases a closed general-purpose model in 2026",
+      "article": "Articles 53(1) and 113(b)",
+      "why": "All four duties of Article 53(1) apply from 2 August 2025. A model alone is not an AI system, so Article 4 does not apply to it.",
+      "base": "eu",
+      "answers": { "what": ["model"], "open-model": ["no"], "systemic": ["no"] },
+      "level": "duties",
+      "applies": ["eu-model-docs", "eu-model-copyright"],
+      "absent": ["eu-model-systemic", "eu-model-representative", "eu-literacy"],
+      "starts": { "eu-model-docs": "2025-08-02" }
+    },
+    {
+      "title": "A lab outside the EU releases an open model without systemic risk",
+      "article": "Articles 53(2) and 54(6)",
+      "why": "Open models are spared the technical documents and the EU representative, but not the copyright policy and training summary.",
+      "base": "eu",
+      "answers": { "what": ["model"], "based": ["abroad"], "open-model": ["yes"], "systemic": ["no"] },
+      "level": "duties",
+      "applies": ["eu-model-copyright", "eu-model-open"],
+      "absent": ["eu-model-docs", "eu-model-representative"]
+    },
+    {
+      "title": "An open model trained with more than 10^25 operations",
+      "article": "Articles 51(2), 52(1), 53(2), 54(6) and 55",
+      "why": "The model is presumed to carry systemic risk, and the open-source relief ends there.",
+      "base": "eu",
+      "answers": { "what": ["model"], "based": ["abroad"], "open-model": ["yes"], "systemic": ["yes"] },
+      "level": "duties",
+      "applies": ["eu-model-systemic", "eu-model-docs", "eu-model-representative"],
+      "absent": ["eu-model-open"]
+    },
+    {
+      "title": "A general-purpose model released in 2024",
+      "article": "Article 111(3)",
+      "why": "Models released before 2 August 2025 have until 2 August 2027.",
+      "base": "eu",
+      "answers": { "what": ["model"], "release": ["before-aug-2025"], "open-model": ["no"], "systemic": ["no"] },
+      "level": "duties",
+      "applies": ["eu-model-docs"],
+      "starts": { "eu-model-docs": "2027-08-02" }
+    },
+    {
+      "title": "Target recognition used only by the armed forces",
+      "article": "Article 2(3)",
+      "why": "Systems used exclusively for military or defence purposes are outside the Act.",
+      "base": "eu",
+      "answers": { "outside": ["military"] },
+      "level": "notCovered",
+      "absent": ["eu-in-scope", "eu-literacy"]
+    },
+    {
+      "title": "A model built and used only for a physics study",
+      "article": "Article 2(6)",
+      "why": "Systems developed and used for the sole purpose of scientific research are outside the Act.",
+      "base": "eu",
+      "answers": { "outside": ["research"] },
+      "level": "notCovered",
+      "absent": ["eu-in-scope"]
+    },
+    {
+      "title": "A payroll program that follows fixed rules",
+      "article": "Article 3(1)",
+      "why": "An AI system infers how to produce its output. Fixed rules written by people do not.",
+      "base": "eu",
+      "answers": { "what": ["neither"] },
+      "level": "notCovered",
+      "absent": ["eu-in-scope"]
+    },
+    {
+      "title": "Nobody has checked the list of banned practices yet",
+      "article": "Article 5(1)",
+      "why": "Until someone checks, a ban cannot be ruled out, so the system must not be shown as low risk.",
+      "base": "eu",
+      "answers": { "banned": ["unsure"] },
+      "level": "prohibited",
+      "confirmed": "general",
+      "needsReview": true,
+      "possible": ["eu-ban-social-score", "eu-ban-manipulate"]
+    },
+    {
+      "title": "An Indian shop's chatbot stores customer chats with consent",
+      "article": "DPDP Act sections 5, 6 and 8; Rules 1(4), 3, 6 and 7",
+      "why": "The shop decides how the data is used, so it is a data fiduciary. The main duties start eighteen months after the Gazette of 13 November 2025.",
+      "base": "india",
+      "answers": {},
+      "level": "duties",
+      "applies": ["in-fiduciary", "in-consent", "in-security", "in-breach", "in-guide-complaints"],
+      "absent": ["eu-in-scope", "in-children", "in-significant", "in-legitimate"],
+      "starts": { "in-consent": "2027-05-13" }
+    },
+    {
+      "title": "An Indian firm only hosts a model on its client's behalf",
+      "article": "DPDP Act sections 2(k) and 8(1)",
+      "why": "The Act holds the fiduciary responsible for work done by its processor.",
+      "base": "india",
+      "answers": { "data-role": ["behalf"] },
+      "level": "general",
+      "applies": ["in-processor"],
+      "absent": ["in-security", "in-consent", "in-fiduciary"]
+    },
+    {
+      "title": "An Indian outsourcer analyses data about people abroad for a foreign client",
+      "article": "DPDP Act section 17(1)(d)",
+      "why": "Chapter II falls away except section 8(1) and (5), so security stays while notice, consent and breach reports do not apply.",
+      "base": "india",
+      "answers": { "data-exempt": ["offshore"] },
+      "level": "duties",
+      "applies": ["in-offshore", "in-security", "in-fiduciary"],
+      "absent": ["in-consent", "in-breach", "in-rights"]
+    },
+    {
+      "title": "A tool studies blog posts that their authors made public themselves",
+      "article": "DPDP Act section 3(c)(ii)",
+      "why": "Data that the person made public is outside the Act.",
+      "base": "india",
+      "answers": { "data-exempt": ["public"] },
+      "level": "general",
+      "applies": ["in-public-data"],
+      "absent": ["in-fiduciary", "in-security"]
+    },
+    {
+      "title": "A learning app in India uses pupils' data",
+      "article": "DPDP Act section 9; Rule 10",
+      "why": "Anyone under 18 is a child, so verifiable consent of a parent is needed first.",
+      "base": "india",
+      "answers": { "children": ["yes"] },
+      "level": "duties",
+      "applies": ["in-children"]
+    },
+    {
+      "title": "A large platform is notified as a significant data fiduciary",
+      "article": "DPDP Act section 10(2); Rule 13",
+      "why": "It needs a data protection officer in India, an independent auditor and yearly assessments.",
+      "base": "india",
+      "answers": { "significant": ["yes"] },
+      "level": "duties",
+      "applies": ["in-significant"]
+    },
+    {
+      "title": "An Indian employer uses staff data for employment purposes",
+      "article": "DPDP Act section 7(i)",
+      "why": "Employment purposes are a listed legitimate use, so consent is not the ground.",
+      "base": "india",
+      "answers": { "basis": ["legitimate"] },
+      "level": "duties",
+      "applies": ["in-legitimate", "in-security"],
+      "absent": ["in-consent"]
+    },
+    {
+      "title": "A crop disease model in India that uses no personal data",
+      "article": "India AI Governance Guidelines, Part 4",
+      "why": "The DPDP Act covers personal data only. The Guidelines apply to anyone who builds or uses AI in India, but they are voluntary.",
+      "base": "india",
+      "answers": { "personal": ["no"] },
+      "level": "general",
+      "applies": ["in-guide-law", "in-guide-measures", "in-guide-complaints", "in-guide-report"],
+      "absent": ["in-fiduciary"]
+    }
+  ]
+}

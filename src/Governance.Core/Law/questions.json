@@ -1,0 +1,524 @@
+{
+  "sections": [
+    { "id": "basics", "title": "The basics" },
+    { "id": "limits", "title": "Practices the EU bans" },
+    { "id": "risk", "title": "High-risk uses" },
+    { "id": "openness", "title": "Openness with people" },
+    { "id": "models", "title": "General-purpose models" },
+    { "id": "using", "title": "How it is used" },
+    { "id": "india", "title": "Personal data in India" }
+  ],
+  "questions": [
+    {
+      "id": "what",
+      "section": "basics",
+      "label": "What it is",
+      "text": "What is it?",
+      "help": "An AI system works out from its input how to produce predictions, content, recommendations or decisions (Article 3(1)).",
+      "options": [
+        { "id": "system", "label": "An AI system" },
+        { "id": "model", "label": "A general-purpose AI model that we offer, without a system around it" },
+        { "id": "both", "label": "Our own general-purpose AI model and a system built on it" },
+        { "id": "neither", "label": "Neither: ordinary software that follows fixed rules" }
+      ]
+    },
+    {
+      "id": "market",
+      "section": "basics",
+      "label": "Where",
+      "multi": true,
+      "text": "Where is it offered or used?",
+      "options": [
+        { "id": "eu", "label": "European Union", "help": "Sold or used there, or its output is used there" },
+        { "id": "india", "label": "India", "help": "Built or used there, or offered to people there" },
+        { "id": "none", "label": "Neither of these" }
+      ]
+    },
+    {
+      "id": "outside",
+      "section": "basics",
+      "label": "Only for",
+      "askIf": "market=eu",
+      "multi": true,
+      "text": "Is it only for one of these?",
+      "help": "The AI Act leaves these out (Article 2(3) and (6)). This counts only when it is the sole use.",
+      "options": [
+        { "id": "military", "label": "Military, defence or national security" },
+        { "id": "research", "label": "Scientific research and development" },
+        { "id": "none", "label": "No" }
+      ]
+    },
+    {
+      "id": "release",
+      "section": "basics",
+      "label": "First released",
+      "askIf": "scope-eu",
+      "text": "When was it first sold or put to use in the EU?",
+      "help": "Some duties start later for older systems and models (Article 111).",
+      "options": [
+        { "id": "not-yet", "label": "Not yet" },
+        { "id": "before-aug-2025", "label": "Before 2 August 2025" },
+        { "id": "before-aug-2026", "label": "From 2 August 2025 to 1 August 2026" },
+        { "id": "after-aug-2026", "label": "On or after 2 August 2026" }
+      ]
+    },
+    {
+      "id": "role",
+      "section": "basics",
+      "label": "Our role",
+      "askIf": "eu",
+      "multi": true,
+      "text": "What is our role?",
+      "help": "Building a system for our own use makes us both provider and deployer (Article 3(3), (4) and (11)).",
+      "options": [
+        { "id": "provider", "label": "Provider: we built it, or had it built, under our own name" },
+        { "id": "deployer", "label": "Deployer: we use it in our work" },
+        {
+          "id": "changed",
+          "label": "We changed someone else's system",
+          "help": "We put our name on it, altered it substantially or gave it a new purpose"
+        },
+        { "id": "importer", "label": "Importer: we bring a non-EU company's system to the EU market" },
+        { "id": "distributor", "label": "Distributor: we pass it on in the supply chain" }
+      ]
+    },
+    {
+      "id": "based",
+      "section": "basics",
+      "label": "Our base",
+      "askIf": "maker or model",
+      "text": "Is our company established in the EU?",
+      "options": [
+        { "id": "inside", "label": "Yes" },
+        { "id": "abroad", "label": "No" }
+      ]
+    },
+    {
+      "id": "banned",
+      "section": "limits",
+      "label": "Banned practice",
+      "askIf": "eu",
+      "multi": true,
+      "text": "Does it do any of these?",
+      "help": "These are the practices in Article 5. If one is close to what the system does, choose Unsure.",
+      "options": [
+        {
+          "id": "manipulate",
+          "label": "Uses hidden, manipulative or deceptive techniques that can push people into seriously harmful choices"
+        },
+        {
+          "id": "exploit",
+          "label": "Takes advantage of age, disability or hardship in a way that can cause serious harm"
+        },
+        {
+          "id": "intimate",
+          "label": "Makes realistic intimate or sexual images, video or sound of identifiable people without their explicit consent",
+          "help": "Also choose this if it can easily do so and has no reasonable safeguards"
+        },
+        {
+          "id": "child-abuse",
+          "label": "Makes child sexual abuse material, or can easily do so without reasonable safeguards"
+        },
+        {
+          "id": "social-score",
+          "label": "Scores people on behaviour or personality over time, leading to unrelated or unfair treatment"
+        },
+        {
+          "id": "predict-crime",
+          "label": "Predicts whether someone will commit a crime from profiling or personality alone"
+        },
+        {
+          "id": "scrape-faces",
+          "label": "Builds a face recognition database by bulk copying from the internet or CCTV"
+        },
+        { "id": "emotion-work", "label": "Infers people's emotions at work or in education" },
+        {
+          "id": "biometric-sorting",
+          "label": "Uses biometric data to deduce race, politics, union membership, beliefs, sex life or sexual orientation"
+        },
+        {
+          "id": "live-identification",
+          "label": "Identifies people live and at a distance in public places, for law enforcement"
+        },
+        { "id": "none", "label": "None of these" }
+      ]
+    },
+    {
+      "id": "emotion-exception",
+      "section": "limits",
+      "label": "Emotion exception",
+      "askIf": "eu and banned=emotion-work",
+      "text": "Is the emotion feature there only for medical or safety reasons?",
+      "help": "Article 5(1)(f) allows only these two reasons.",
+      "options": [
+        { "id": "yes", "label": "Yes" },
+        { "id": "no", "label": "No" }
+      ]
+    },
+    {
+      "id": "live-exception",
+      "section": "limits",
+      "label": "Live identification exception",
+      "askIf": "eu and banned=live-identification",
+      "text": "Is each use covered by national law, approved in advance, and only for a purpose listed in Article 5(1)(h)?",
+      "help": "The purposes are finding certain victims or missing people, stopping a specific serious threat, and finding suspects of listed serious crimes.",
+      "options": [
+        { "id": "yes", "label": "Yes" },
+        { "id": "no", "label": "No" }
+      ]
+    },
+    {
+      "id": "biometrics",
+      "section": "risk",
+      "label": "Biometrics",
+      "askIf": "eu",
+      "multi": true,
+      "text": "Does it use faces, voices, fingerprints or other biometric data in any of these ways?",
+      "options": [
+        { "id": "identify", "label": "To identify people at a distance by searching a database" },
+        { "id": "sort-sensitive", "label": "To sort people by sensitive or protected characteristics" },
+        { "id": "sort-other", "label": "To sort people into other groups" },
+        { "id": "emotion", "label": "To recognise emotions or intentions" },
+        { "id": "verify", "label": "Only to confirm that someone is who they say they are" },
+        { "id": "none", "label": "None of these" }
+      ]
+    },
+    {
+      "id": "annex3",
+      "section": "risk",
+      "label": "Sensitive use",
+      "askIf": "eu",
+      "multi": true,
+      "text": "Is it meant to be used for any of these?",
+      "help": "These are the areas in Annex III, points 2 to 8.",
+      "options": [
+        {
+          "id": "infrastructure",
+          "label": "Keeping road traffic, water, gas, heating, electricity or critical digital infrastructure safe"
+        },
+        {
+          "id": "education",
+          "label": "Deciding admission, marking or steering learning, setting a person's level, or watching for cheating in tests"
+        },
+        {
+          "id": "recruitment",
+          "label": "Hiring: targeting job adverts, filtering applications or assessing candidates"
+        },
+        {
+          "id": "work",
+          "label": "Managing workers: terms, promotion, dismissal, personal task allocation, or monitoring performance"
+        },
+        { "id": "benefits", "label": "Deciding on public benefits or services, by or for a public authority" },
+        {
+          "id": "credit",
+          "label": "Creditworthiness or credit scores of people",
+          "help": "Not if it only detects financial fraud"
+        },
+        { "id": "insurance", "label": "Risk assessment and pricing of life or health insurance for people" },
+        {
+          "id": "emergency",
+          "label": "Sorting emergency calls, dispatching emergency services or emergency patient triage"
+        },
+        {
+          "id": "policing",
+          "label": "Law enforcement: victim or offender risk, lie detection, evidence checks or profiling"
+        },
+        {
+          "id": "migration",
+          "label": "Migration, asylum or border control: lie detection, risk checks, applications or identifying people",
+          "help": "Not if it only verifies travel documents"
+        },
+        { "id": "justice", "label": "Helping courts, or dispute resolution bodies, to research or apply the law" },
+        {
+          "id": "elections",
+          "label": "Influencing elections or how people vote",
+          "help": "Not for tools that only organise a campaign and that voters never see"
+        },
+        { "id": "none", "label": "None of these" }
+      ]
+    },
+    {
+      "id": "profiling",
+      "section": "risk",
+      "label": "Profiling",
+      "askIf": "eu and annex",
+      "text": "Does it profile people?",
+      "help": "Profiling means using personal data to evaluate a person, for example their work, money, health, interests or behaviour. A sensitive use that profiles people is always high-risk (Article 6(3)).",
+      "options": [
+        { "id": "yes", "label": "Yes" },
+        { "id": "no", "label": "No" }
+      ]
+    },
+    {
+      "id": "influence",
+      "section": "risk",
+      "label": "Influence",
+      "askIf": "eu and annex and not profiling=yes",
+      "text": "Can it noticeably affect a decision, or otherwise pose a significant risk to people's health, safety or rights?",
+      "options": [
+        { "id": "yes", "label": "Yes" },
+        { "id": "no", "label": "No" }
+      ]
+    },
+    {
+      "id": "narrow",
+      "section": "risk",
+      "label": "Limited task",
+      "multi": true,
+      "askIf": "eu and annex and not profiling=yes and not influence=yes",
+      "text": "Does it only do one of these limited tasks?",
+      "help": "Article 6(3) lists these four conditions for the exemption.",
+      "options": [
+        { "id": "procedural", "label": "A narrow procedural task" },
+        { "id": "improve", "label": "Improving work that a person has already finished" },
+        { "id": "patterns", "label": "Spotting patterns or changes in past decisions, without replacing human review" },
+        { "id": "prepare", "label": "Preparing for an assessment that someone else makes" },
+        { "id": "none", "label": "None of these" }
+      ]
+    },
+    {
+      "id": "product",
+      "section": "risk",
+      "label": "Product",
+      "askIf": "eu",
+      "text": "Is it a product, or part of a product, under one of these EU product laws?",
+      "help": "The laws are listed in Annex I. Machinery moved from the first group to the second in July 2026.",
+      "options": [
+        {
+          "id": "section-a",
+          "label": "Toys, lifts, medical devices, radio, pressure or gas equipment, protective equipment, boats, cableways or explosive atmospheres"
+        },
+        {
+          "id": "section-b",
+          "label": "Machinery, cars, motorcycles, tractors, ships' equipment, rail, aviation security or drones"
+        },
+        { "id": "no", "label": "No" }
+      ]
+    },
+    {
+      "id": "third-party",
+      "section": "risk",
+      "label": "Outside assessment",
+      "askIf": "eu and regulated-product",
+      "text": "Must an independent body assess that product before sale, for health or safety reasons?",
+      "help": "An assessment only for other reasons, such as radio interference, does not count (Article 6(1c)).",
+      "options": [
+        { "id": "yes", "label": "Yes" },
+        { "id": "no", "label": "No" }
+      ]
+    },
+    {
+      "id": "part",
+      "section": "risk",
+      "label": "Part played",
+      "askIf": "eu and regulated-product and not third-party=no",
+      "text": "What part does the AI play in the product?",
+      "help": "If a fault would endanger health or safety, it is a safety component, even if it was built for comfort or speed (Article 6(1a) and (1b)).",
+      "options": [
+        { "id": "whole", "label": "The AI system is the product" },
+        { "id": "safety", "label": "It has a safety function, or a fault would endanger people or property" },
+        {
+          "id": "comfort",
+          "label": "Only help, convenience, performance or quality control, and a fault would not endanger anyone"
+        }
+      ]
+    },
+    {
+      "id": "interacts",
+      "section": "openness",
+      "label": "Talks to people",
+      "askIf": "eu",
+      "text": "Do people interact with it directly, for example in a chat or a call?",
+      "options": [
+        { "id": "yes", "label": "Yes" },
+        { "id": "obvious", "label": "Yes, and any reasonable person can plainly see that it is AI" },
+        { "id": "no", "label": "No" }
+      ]
+    },
+    {
+      "id": "generates",
+      "section": "openness",
+      "label": "Makes content",
+      "askIf": "eu",
+      "multi": true,
+      "text": "Does it create or change content?",
+      "options": [
+        { "id": "media", "label": "Images, sound or video" },
+        { "id": "text", "label": "Text" },
+        { "id": "none", "label": "No" }
+      ]
+    },
+    {
+      "id": "editing",
+      "section": "openness",
+      "label": "Editing only",
+      "askIf": "eu and maker and generates-any",
+      "text": "Does it only help with standard editing, without substantially changing what it is given?",
+      "options": [
+        { "id": "yes", "label": "Yes" },
+        { "id": "no", "label": "No" }
+      ]
+    },
+    {
+      "id": "deepfake",
+      "section": "openness",
+      "label": "Deep fakes",
+      "askIf": "eu and role=deployer and generates=media",
+      "text": "Do we use it to make images, sound or video that look like real people, places or events and could be taken as real?",
+      "options": [
+        { "id": "yes", "label": "Yes" },
+        { "id": "no", "label": "No" }
+      ]
+    },
+    {
+      "id": "public-text",
+      "section": "openness",
+      "label": "Public information",
+      "askIf": "eu and role=deployer and generates=text",
+      "text": "Do we publish its text to inform the public about matters of public interest?",
+      "options": [
+        { "id": "unreviewed", "label": "Yes, without human review" },
+        { "id": "reviewed", "label": "Yes, after human review, and someone is responsible for the publication" },
+        { "id": "no", "label": "No" }
+      ]
+    },
+    {
+      "id": "open-model",
+      "section": "models",
+      "label": "Open model",
+      "askIf": "model",
+      "text": "Is the model released under a free and open-source licence, with its weights, architecture and usage information public?",
+      "options": [
+        { "id": "yes", "label": "Yes" },
+        { "id": "no", "label": "No" }
+      ]
+    },
+    {
+      "id": "systemic",
+      "section": "models",
+      "label": "Systemic risk",
+      "askIf": "model",
+      "text": "Did training use more than 10^25 floating-point operations, or has the Commission named it a model with systemic risk?",
+      "options": [
+        { "id": "yes", "label": "Yes" },
+        { "id": "no", "label": "No" }
+      ]
+    },
+    {
+      "id": "body",
+      "section": "using",
+      "label": "Kind of organisation",
+      "askIf": "high-annex and role=deployer",
+      "text": "What kind of organisation are we?",
+      "options": [
+        { "id": "public", "label": "A public authority or body, or acting for one" },
+        { "id": "public-services", "label": "A private company that provides public services" },
+        { "id": "private", "label": "Another private organisation" }
+      ]
+    },
+    {
+      "id": "workplace",
+      "section": "using",
+      "label": "Used on our workers",
+      "askIf": "high and role=deployer",
+      "text": "Do we use it on our own workers?",
+      "options": [
+        { "id": "yes", "label": "Yes" },
+        { "id": "no", "label": "No" }
+      ]
+    },
+    {
+      "id": "decides",
+      "section": "using",
+      "label": "Decisions about people",
+      "askIf": "high-annex and role=deployer",
+      "text": "Does it make, or help to make, decisions about individual people?",
+      "options": [
+        { "id": "yes", "label": "Yes" },
+        { "id": "no", "label": "No" }
+      ]
+    },
+    {
+      "id": "personal",
+      "section": "india",
+      "label": "Personal data",
+      "askIf": "market=india",
+      "text": "Does it process digital personal data in India, or to offer goods or services to people in India?",
+      "help": "Personal data is any data about a person who can be identified (section 2(t) of the DPDP Act).",
+      "options": [
+        { "id": "yes", "label": "Yes" },
+        { "id": "no", "label": "No" }
+      ]
+    },
+    {
+      "id": "data-exempt",
+      "section": "india",
+      "label": "Kind of data",
+      "askIf": "market=india and personal=yes",
+      "text": "Does one of these describe all of that data?",
+      "options": [
+        {
+          "id": "public",
+          "label": "Made public by the people themselves, or by someone who had a legal duty to publish it"
+        },
+        {
+          "id": "research",
+          "label": "Needed only for research, archives or statistics",
+          "help": "Handled to the standards in the Second Schedule and never used to decide about a person"
+        },
+        { "id": "offshore", "label": "About people outside India, processed under a contract with a foreign client" },
+        { "id": "none", "label": "No" }
+      ]
+    },
+    {
+      "id": "data-role",
+      "section": "india",
+      "label": "Role with the data",
+      "askIf": "dpdp",
+      "multi": true,
+      "text": "Who decides why and how the data is used?",
+      "options": [
+        { "id": "decides", "label": "We do, alone or with others (data fiduciary)" },
+        { "id": "behalf", "label": "Someone else does, and we process it for them (data processor)" }
+      ]
+    },
+    {
+      "id": "basis",
+      "section": "india",
+      "label": "Ground for use",
+      "askIf": "dpdp-full",
+      "multi": true,
+      "text": "On what ground do we use the data?",
+      "options": [
+        { "id": "consent", "label": "Consent" },
+        {
+          "id": "legitimate",
+          "label": "A legitimate use listed in section 7",
+          "help": "For example, employment purposes, a legal duty, or data that someone volunteered for a stated purpose"
+        }
+      ]
+    },
+    {
+      "id": "children",
+      "section": "india",
+      "label": "Children",
+      "askIf": "dpdp-full",
+      "text": "Does it use data of anyone under 18, or of a person with a disability who has a lawful guardian?",
+      "options": [
+        { "id": "yes", "label": "Yes" },
+        { "id": "no", "label": "No" }
+      ]
+    },
+    {
+      "id": "significant",
+      "section": "india",
+      "label": "Significant data fiduciary",
+      "askIf": "dpdp-full",
+      "text": "Has the government notified us as a significant data fiduciary?",
+      "options": [
+        { "id": "yes", "label": "Yes" },
+        { "id": "no", "label": "No" }
+      ]
+    }
+  ]
+}
