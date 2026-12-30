@@ -1,0 +1,38 @@
+{
+  "name": "AI Governance Desk",
+  "description": "Keep a register of AI systems and see which EU and Indian duties apply to each, with reasons, dates and sources. An aid, not legal advice.",
+  "url": "https://governance.aflah.xyz/",
+  "repo": "https://github.com/Mohd-Aflah/ai-governance-desk",
+  "hue": 245,
+  "note": "An aid, not legal advice. The sample systems, teams and suppliers are invented.",
+  "packages": "web",
+  "out": "web/public",
+  "index": "web/index.html",
+  "nav": [
+    {
+      "name": "Desk",
+      "items": [
+        { "label": "Register", "icon": "table", "view": "register" },
+        { "label": "Assessment", "icon": "check", "view": "assessment" },
+        { "label": "Obligations", "icon": "calendar", "view": "obligations" },
+        { "label": "Audit paper", "icon": "file", "view": "paper" }
+      ]
+    },
+    {
+      "name": "Basis",
+      "items": [
+        { "label": "Worked cases", "icon": "flask", "view": "cases" },
+        { "label": "Sources and limits", "icon": "search", "view": "sources" }
+      ]
+    }
+  ],
+  "docs": [
+    { "slug": "overview", "title": "Overview", "lead": "What the desk does and how it reaches a rating.", "parts": [["README.md", null], ["README.md", "Features"], ["README.md", "How it works"]] },
+    { "slug": "ratings", "title": "Ratings", "lead": "What the five ratings mean, and what happens while an answer is open.", "parts": [["docs/DOCUMENTATION.md", "Ratings"]] },
+    { "slug": "run", "title": "Run it", "lead": "Use the page as it is, or share one register in a team.", "parts": [["README.md", "Run it"]] },
+    { "slug": "server", "title": "Server", "lead": "Every address and setting of the server.", "parts": [["docs/DOCUMENTATION.md", "The server"]] },
+    { "slug": "rules", "title": "Changing a rule", "lead": "How the rules are written, and how to change one when the law changes.", "parts": [["docs/DOCUMENTATION.md", "Changing a rule"]] },
+    { "slug": "code", "title": "Code and tests", "lead": "Where everything is, how to test it, and a fault that the tests found.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"], ["docs/DOCUMENTATION.md", "A fault that the worked cases found"]] },
+    { "slug": "limits", "title": "Limits and licence", "lead": "What the desk does not do, whose work is used and under which licence.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"], ["docs/DOCUMENTATION.md", "Support"]] }
+  ]
+}

@@ -15,6 +15,7 @@
 | `src/Governance.Browser/` | Lets the demo page call the library in the browser |
 | `cases/worked-cases.json` | The worked cases, used by the tests and by the page |
 | `web/` | The React pages |
+| `site/` | Menu, address and chapters of the web page, and `build.mjs`, which writes the documentation pages |
 
 ## Ratings
 

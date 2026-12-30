@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['src/Governance.Core/**', 'src/Governance.Browser/**', 'cases/**', 'web/**', '.github/workflows/pages.yml']
+    paths: ['src/Governance.Core/**', 'src/Governance.Browser/**', 'cases/**', 'web/**', 'site/**', 'docs/**', 'README.md', '.github/workflows/pages.yml']
 permissions:
   contents: read
   pages: write

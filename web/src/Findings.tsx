@@ -9,16 +9,16 @@ export function Findings({ assessment, full = false }: { assessment: Assessment;
     <>
       <OpenQuestions assessment={assessment} />
       {present.length === 0 && (
-        <p>
+        <p className="note">
           On these answers, none of the rules in this tool apply. Other laws may still matter. See{' '}
-          <a href="#/law">what is not covered</a>.
+          <a href="./#sources">what is not covered</a>.
         </p>
       )}
       {present.map((rating) => (
-        <section key={rating.regime} className="regime" aria-labelledby={`regime-${rating.regime}`}>
-          <h2 id={`regime-${rating.regime}`}>{regimes[rating.regime]}</h2>
-          <p className="regime-rating">{describe(rating.regime, ratingWords(rating))}</p>
-          <ul>
+        <section key={rating.regime} className="panel stack">
+          <h2>{regimes[rating.regime]}</h2>
+          <p>{describe(rating.regime, ratingWords(rating))}</p>
+          <ul className="findings">
             {assessment.findings
               .filter(({ regime }) => regime === rating.regime)
               .sort(byWeight)
@@ -47,8 +47,8 @@ function describe(regime: Regime, words: string) {
 function OpenQuestions({ assessment }: { assessment: Assessment }) {
   if (assessment.open.length === 0) return null;
   return (
-    <section className="open" aria-labelledby="open">
-      <h2 id="open">Needs review</h2>
+    <section className="note warn stack">
+      <h2>Needs review</h2>
       <p>These answers are missing or unsure. Until they are settled, the rating shows the most serious possibility.</p>
       <ul>
         {assessment.open.map(({ question, label, answer }) => (
@@ -64,23 +64,25 @@ function OpenQuestions({ assessment }: { assessment: Assessment }) {
 function FindingItem({ finding, full }: { finding: Finding; full: boolean }) {
   const { title, text, cite, link, starts, dateNote, fine, lawyer, because, certain, kind, checkedOn } = finding;
   return (
-    <li className={`finding ${kind} ${certain ? '' : 'uncertain'}`}>
-      <p className="start">{starts && kind !== 'note' ? <StartDate starts={starts} /> : 'Note'}</p>
-      <div>
+    <li>
+      <p className="date">{starts && kind !== 'note' ? <StartDate starts={starts} /> : 'Note'}</p>
+      <div className="stack">
         <h3>{title}</h3>
-        {!certain && <p className="may">May apply, depending on: {because.map(({ label }) => label).join(', ')}</p>}
+        {!certain && (
+          <p className="status warn">May apply, depending on: {because.map(({ label }) => label).join(', ')}</p>
+        )}
         <p>{text}</p>
         {lawyer && (
-          <p className="lawyer">
+          <p className="note">
             <strong>Check with a lawyer.</strong> {lawyer}
           </p>
         )}
-        <p className="small">
+        <p className="quiet small">
           <a href={link}>{cite}</a>, checked on {formatDay(checkedOn)}.
         </p>
         <details open={full}>
           <summary>Why this is here</summary>
-          <dl>
+          <dl className="answers">
             {because.map(({ question, label, answer }) => (
               <div key={question}>
                 <dt>{label}</dt>

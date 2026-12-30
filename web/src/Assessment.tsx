@@ -1,37 +1,63 @@
 // AI Governance Desk. Copyright (c) 2026 Mohammed Aflah.
-import { useEffect, useRef, useState } from 'react';
-import type { PageProps } from './App';
-import { Stamp } from './Marks';
+import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import type { Desk } from './desk';
+import { Head } from './Head';
+import { Mark } from './Parts';
 import { QuestionField } from './QuestionField';
-import type { Assessment, Details, Status, SystemFile } from './types';
+import type { Assessment as Result, Catalogue, Details, Paper, Status, SystemFile } from './types';
 import { statuses } from './words';
 
 const blank: Details = { name: '', owner: '', purpose: '', supplier: '', status: 'planned', answers: {} };
 
-export function EditPage(props: PageProps & { number: number | null }) {
-  const { desk, onError, number } = props;
-  const [start, setStart] = useState<{ version: number; details: Details } | null>(
-    number === null ? { version: 0, details: blank } : null,
-  );
-
-  useEffect(() => {
-    if (number === null) return;
-    desk.open(number).then(({ file }) => setStart({ version: file.version, details: file.details }), onError);
-  }, [desk, number, onError]);
-
-  return start ? <Editor {...props} {...start} /> : <p role="status">Fetching the file.</p>;
+interface Shared {
+  desk: Desk;
+  catalogue: Catalogue;
+  onError: (problem: unknown) => void;
+  /** Tells the page whether leaving would lose changes. */
+  unsaved: RefObject<boolean>;
+  saved: (file: SystemFile) => void;
 }
 
-interface EditorProps extends PageProps {
+/** Details and questionnaire of one system, with the rating that follows from the answers so far. */
+export function Assessment({
+  paper,
+  isNew,
+  picker,
+  ...shared
+}: Shared & { paper?: Paper; isNew: boolean; picker: ReactNode }) {
+  const file = isNew ? undefined : paper?.file;
+  return (
+    <div data-view="assessment" className="stack">
+      <Head title="Assessment">
+        Answer what you know about the system. Only questions that matter for it are asked, and the rating follows each
+        answer. Choose Unsure rather than guess.
+      </Head>
+      <div className="panel tools">{picker}</div>
+      {isNew || file ? (
+        <Editor
+          key={file ? `${file.number} ${file.version}` : 'new'}
+          {...shared}
+          number={file?.number ?? null}
+          version={file?.version ?? 0}
+          details={file?.details ?? blank}
+        />
+      ) : (
+        <p role="status">Fetching the system.</p>
+      )}
+    </div>
+  );
+}
+
+interface EditorProps extends Shared {
   number: number | null;
   version: number;
   details: Details;
 }
 
-function Editor({ desk, catalogue, onError, number, version, details: first }: EditorProps) {
+function Editor({ desk, catalogue, onError, unsaved, saved, number, version, details: first }: EditorProps) {
   const [details, setDetails] = useState(first);
   const [basedOn, setBasedOn] = useState(version);
-  const [assessment, setAssessment] = useState<Assessment>();
+  const [assessment, setAssessment] = useState<Result>();
   const [problems, setProblems] = useState<Record<string, string[]>>({});
   const [theirs, setTheirs] = useState<SystemFile>();
   const [message, setMessage] = useState('');
@@ -46,6 +72,13 @@ function Editor({ desk, catalogue, onError, number, version, details: first }: E
     }, onError);
   }, [desk, details.answers, onError]);
 
+  useEffect(() => {
+    unsaved.current = details !== first;
+    return () => {
+      unsaved.current = false;
+    };
+  }, [details, first, unsaved]);
+
   const change = (part: Partial<Details>) => setDetails((old) => ({ ...old, ...part }));
 
   async function save() {
@@ -54,7 +87,7 @@ function Editor({ desk, catalogue, onError, number, version, details: first }: E
     try {
       const result = await desk.save(number, { basedOn, details });
       setProblems(result.problems ?? {});
-      if (result.status === 'saved') location.hash = `#/file/${result.file!.number}`;
+      if (result.status === 'saved') saved(result.file!);
       if (result.status === 'unchanged') setMessage('Nothing has changed, so there is nothing to save.');
       if (result.status === 'invalid') setMessage('Some fields need your attention before this can be saved.');
       if (result.status === 'stale') setTheirs(result.file);
@@ -75,19 +108,30 @@ function Editor({ desk, catalogue, onError, number, version, details: first }: E
         void save();
       }}
     >
-      <div>
-        <h1>{number === null ? 'Add a system' : `Change ${first.name}`}</h1>
-        <section className="details" aria-labelledby="details">
-          <h2 id="details">Details</h2>
-          <TextField id="name" label="Name" value={details.name} problems={problems} onChange={change} />
-          <TextField id="owner" label="Owner" value={details.owner} problems={problems} onChange={change} />
-          <TextField
-            id="supplier"
-            label="Supplier, if bought"
-            value={details.supplier}
-            problems={problems}
-            onChange={change}
-          />
+      <div className="stack">
+        <section className="panel stack" aria-label="Details">
+          <h2>{number === null ? 'New system' : 'Details'}</h2>
+          <div className="pair">
+            <TextField id="name" label="Name" value={details.name} problems={problems} onChange={change} />
+            <TextField id="owner" label="Owner" value={details.owner} problems={problems} onChange={change} />
+            <TextField
+              id="supplier"
+              label="Supplier, if bought"
+              value={details.supplier}
+              problems={problems}
+              onChange={change}
+            />
+            <label>
+              Status
+              <select value={details.status} onChange={(event) => change({ status: event.target.value as Status })}>
+                {Object.entries(statuses).map(([id, label]) => (
+                  <option key={id} value={id}>
+                    {label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
           <TextField
             id="purpose"
             label="What it is for"
@@ -96,26 +140,12 @@ function Editor({ desk, catalogue, onError, number, version, details: first }: E
             onChange={change}
             long
           />
-          <div className="field">
-            <label htmlFor="status">Status</label>
-            <select
-              id="status"
-              value={details.status}
-              onChange={(event) => change({ status: event.target.value as Status })}
-            >
-              {Object.entries(statuses).map(([id, label]) => (
-                <option key={id} value={id}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </div>
         </section>
         {catalogue.sections
           .filter(({ id }) => asked.some(({ section }) => section === id))
           .map(({ id, title }) => (
-            <section key={id} aria-labelledby={`section-${id}`}>
-              <h2 id={`section-${id}`}>{title}</h2>
+            <section key={id} className="panel stack" aria-label={title}>
+              <h2>{title}</h2>
               {asked
                 .filter(({ section }) => section === id)
                 .map((question) => (
@@ -129,11 +159,11 @@ function Editor({ desk, catalogue, onError, number, version, details: first }: E
             </section>
           ))}
       </div>
-      <aside aria-label="Rating so far">
+      <aside className="panel stack" aria-label="Rating so far">
         <h2>Rating so far</h2>
         {assessment && (
           <>
-            <Stamp rating={assessment} needsReview={assessment.needsReview} />
+            <Mark rating={assessment} needsReview={assessment.needsReview} />
             <p>{describeOpen(assessment.open.map(({ label }) => label))}</p>
           </>
         )}
@@ -151,11 +181,15 @@ function Editor({ desk, catalogue, onError, number, version, details: first }: E
             }}
           />
         ) : (
-          <button type="submit" disabled={saving}>
-            Save
-          </button>
+          <div className="row">
+            <button type="submit" className="main" disabled={saving}>
+              Save
+            </button>
+            <button type="button" disabled={details === first} onClick={() => setDetails(first)}>
+              Undo changes
+            </button>
+          </div>
         )}
-        <a href={number === null ? '#/' : `#/file/${number}`}>Leave without saving</a>
         <p role="status">{message}</p>
       </aside>
     </form>
@@ -178,10 +212,10 @@ interface ConflictProps {
 
 function Conflict({ theirs, onTakeTheirs, onKeepMine }: ConflictProps) {
   return (
-    <div className="conflict" role="alert">
+    <div className="note bad stack" role="alert">
       <p>
         <strong>Not saved.</strong> {theirs.who} saved version {theirs.version} while you were editing. Look at{' '}
-        <a href={`#/file/${theirs.number}`} target="_blank" rel="opener">
+        <a href="./#obligations" target="_blank" rel="opener">
           their version
         </a>{' '}
         first.
@@ -189,7 +223,7 @@ function Conflict({ theirs, onTakeTheirs, onKeepMine }: ConflictProps) {
       <button type="button" onClick={onTakeTheirs}>
         Continue from their version
       </button>
-      <button type="button" className="plain" onClick={onKeepMine}>
+      <button type="button" onClick={onKeepMine}>
         Keep my form, so I can save it over theirs
       </button>
     </div>
@@ -208,21 +242,27 @@ interface TextFieldProps {
 function TextField({ id, label, value, long, problems, onChange }: TextFieldProps) {
   const problem = problems[id]?.join(' ');
   const shared = {
-    id,
     value,
     'aria-invalid': problem !== undefined,
     'aria-describedby': problem ? `${id}-problem` : undefined,
   };
   return (
     <div className="field">
-      <label htmlFor={id}>{label}</label>
-      {long ? (
-        <textarea {...shared} rows={3} maxLength={1000} onChange={(event) => onChange({ [id]: event.target.value })} />
-      ) : (
-        <input {...shared} maxLength={120} onChange={(event) => onChange({ [id]: event.target.value })} />
-      )}
+      <label>
+        {label}
+        {long ? (
+          <textarea
+            {...shared}
+            rows={3}
+            maxLength={1000}
+            onChange={(event) => onChange({ [id]: event.target.value })}
+          />
+        ) : (
+          <input {...shared} maxLength={120} onChange={(event) => onChange({ [id]: event.target.value })} />
+        )}
+      </label>
       {problem && (
-        <p id={`${id}-problem`} className="problem">
+        <p id={`${id}-problem`} className="status bad">
           {problem}
         </p>
       )}

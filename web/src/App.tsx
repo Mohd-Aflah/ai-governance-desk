@@ -1,42 +1,21 @@
 // AI Governance Desk. Copyright (c) 2026 Mohammed Aflah.
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Assessment } from './Assessment';
+import { AuditPaper } from './AuditPaper';
 import { clearFiles } from './browserDesk';
-import { CasesPage } from './CasesPage';
+import { Cases } from './Cases';
 import { KeyRefused, keepKey, type Desk } from './desk';
-import { EditPage } from './EditPage';
-import { FilePage } from './FilePage';
-import { LawPage } from './LawPage';
-import { PaperPage } from './PaperPage';
-import { RegisterPage } from './RegisterPage';
-import type { Catalogue } from './types';
+import { Head } from './Head';
+import { Obligations } from './Obligations';
+import { SystemPicker } from './Parts';
+import { Register } from './Register';
+import { Sources } from './Sources';
+import type { Catalogue, Entry, Paper } from './types';
 import { formatDay, isOld, todayText } from './words';
 
-const REPO = 'https://github.com/Mohd-Aflah/ai-governance-desk';
-
-export interface PageProps {
-  desk: Desk;
-  catalogue: Catalogue;
-  onError: (problem: unknown) => void;
-}
-
-const readPlace = () => location.hash.replace(/^#\/?/, '');
-
 export function App({ openDesk }: { openDesk: () => Promise<Desk> }) {
-  const [place, setPlace] = useState(readPlace);
   const [ready, setReady] = useState<{ desk: Desk; catalogue: Catalogue }>();
   const [problem, setProblem] = useState<unknown>();
-  const main = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const follow = () => {
-      setProblem(undefined);
-      setPlace(readPlace());
-      main.current?.focus();
-      scrollTo(0, 0);
-    };
-    addEventListener('hashchange', follow);
-    return () => removeEventListener('hashchange', follow);
-  }, []);
 
   useEffect(() => {
     openDesk()
@@ -46,23 +25,7 @@ export function App({ openDesk }: { openDesk: () => Promise<Desk> }) {
 
   return (
     <>
-      <header className="top">
-        <a className="name" href="#/">
-          AI governance desk
-        </a>
-        <nav aria-label="Pages">
-          <NavLink to="" place={place}>
-            Register
-          </NavLink>
-          <NavLink to="cases" place={place}>
-            Worked cases
-          </NavLink>
-          <NavLink to="law" place={place}>
-            Sources and limits
-          </NavLink>
-        </nav>
-      </header>
-      <p className="notice">
+      <p className="note warn notice">
         <strong>This is an aid, not legal advice.</strong> No lawyer has reviewed these rules. Check important decisions
         with one.
         {ready && isOld(ready.catalogue.law.checkedOn, todayText()) && (
@@ -72,71 +35,119 @@ export function App({ openDesk }: { openDesk: () => Promise<Desk> }) {
           </strong>
         )}
       </p>
-      <main ref={main} tabIndex={-1}>
-        {problem !== undefined ? (
-          <Trouble problem={problem} local={ready?.desk.local ?? false} />
-        ) : ready ? (
-          choosePage(place, { ...ready, onError: setProblem })
-        ) : (
-          <p role="status">Opening the register. The first visit downloads about 2 MB.</p>
-        )}
-      </main>
-      <footer>
-        <p>© 2026 Mohammed Aflah</p>
-        <p>
-          <a href="mailto:support@aflah.xyz">support@aflah.xyz</a>
-        </p>
-        <p>
-          <a href={REPO}>Source code on GitHub</a>
-        </p>
-      </footer>
+      {problem !== undefined ? (
+        <Trouble problem={problem} local={ready?.desk.local ?? false} />
+      ) : ready ? (
+        <Views {...ready} onError={setProblem} />
+      ) : (
+        <Opening />
+      )}
     </>
   );
 }
 
-function choosePage(place: string, props: PageProps): ReactNode {
-  const [area, number, view] = place.split('/');
-  if (area === 'cases') return <CasesPage {...props} />;
-  if (area === 'law') return <LawPage {...props} />;
-  if (area === 'new') return <EditPage {...props} number={null} />;
-  if (area === 'file' && /^\d+$/.test(number ?? '')) {
-    const file = { ...props, number: Number(number) };
-    if (view === 'edit') return <EditPage {...file} key={number} />;
-    if (view === 'paper') return <PaperPage {...file} key={number} />;
-    return <FilePage {...file} key={number} />;
-  }
-  return <RegisterPage {...props} />;
-}
+const Opening = () => (
+  <>
+    <Head title="Register of AI systems">Rates AI systems under the EU AI Act and Indian data protection law.</Head>
+    <p role="status">Opening the register. The first visit downloads about 2 MB.</p>
+  </>
+);
 
-function NavLink({ to, place, children }: { to: string; place: string; children: ReactNode }) {
+const OPEN = 'governance-desk-open';
+
+/** All views work on one chosen system. No number means a new one. */
+function Views({ desk, catalogue, onError }: { desk: Desk; catalogue: Catalogue; onError: (p: unknown) => void }) {
+  const [entries, setEntries] = useState<Entry[]>();
+  const [number, setNumber] = useState<number | null>();
+  const [paper, setPaper] = useState<Paper>();
+  const [round, setRound] = useState(0);
+  const unsaved = useRef(false);
+
+  const choose = useCallback((next: number | null) => {
+    setNumber(next);
+    sessionStorage.setItem(OPEN, String(next ?? ''));
+  }, []);
+
+  useEffect(() => {
+    desk.list().then((list) => {
+      setEntries(list);
+      const last = Number(sessionStorage.getItem(OPEN));
+      const first = list.find(({ file }) => file.number === last) ?? list[0];
+      setNumber((known) => (known === undefined ? (first?.file.number ?? null) : known));
+    }, onError);
+  }, [desk, onError, round]);
+
+  useEffect(() => {
+    let current = true;
+    if (number === null || number === undefined) return setPaper(undefined);
+    desk.open(number).then((opened) => current && setPaper(opened), onError);
+    return () => {
+      current = false;
+    };
+  }, [desk, number, onError, round]);
+
+  if (!entries || number === undefined) return <Opening />;
+
+  const open = (next: number | null, view: string) => {
+    if (next !== number) {
+      if (unsaved.current && !confirm('Your changes to the open system are not saved. Leave them?')) return;
+      choose(next);
+    }
+    location.hash = view;
+  };
+  const show = (view: string) => {
+    location.hash = view;
+  };
+  const pick = (next: number | null) => open(next, location.hash.slice(1));
+  const shown = paper?.file.number === number ? paper : undefined;
+  const picker = <SystemPicker entries={entries} number={number} choose={pick} />;
   return (
-    <a href={`#/${to}`} aria-current={place === to ? 'page' : undefined}>
-      {children}
-    </a>
+    <>
+      <Register entries={entries} local={desk.local} checkedOn={catalogue.law.checkedOn} open={open} />
+      <Assessment
+        desk={desk}
+        catalogue={catalogue}
+        onError={onError}
+        paper={shown}
+        isNew={number === null}
+        unsaved={unsaved}
+        picker={<SystemPicker entries={entries} number={number} choose={pick} withNew />}
+        saved={(file) => {
+          choose(file.number);
+          setRound((old) => old + 1);
+          show('obligations');
+        }}
+      />
+      <Obligations paper={shown} picker={picker} open={show} />
+      <AuditPaper paper={shown} picker={picker} />
+      <Cases desk={desk} onError={onError} />
+      <Sources catalogue={catalogue} />
+    </>
   );
 }
 
 function Trouble({ problem, local }: { problem: unknown; local: boolean }) {
   if (problem instanceof KeyRefused) return <KeyForm />;
   return (
-    <section className="trouble" role="alert">
+    <section className="panel stack narrow" role="alert">
       <h1>This page could not be opened</h1>
       <p>{problem instanceof Error ? problem.message : String(problem)}</p>
-      <button type="button" onClick={() => location.reload()}>
-        Try again
-      </button>
-      {local && (
-        <button
-          type="button"
-          className="plain"
-          onClick={() => {
-            clearFiles(localStorage);
-            location.reload();
-          }}
-        >
-          Delete my files and start with the samples
+      <div className="row">
+        <button type="button" className="main" onClick={() => location.reload()}>
+          Try again
         </button>
-      )}
+        {local && (
+          <button
+            type="button"
+            onClick={() => {
+              clearFiles(localStorage);
+              location.reload();
+            }}
+          >
+            Delete my systems and start with the samples
+          </button>
+        )}
+      </div>
     </section>
   );
 }
@@ -144,7 +155,7 @@ function Trouble({ problem, local }: { problem: unknown; local: boolean }) {
 function KeyForm() {
   return (
     <form
-      className="key"
+      className="panel stack narrow"
       onSubmit={(event) => {
         event.preventDefault();
         keepKey(String(new FormData(event.currentTarget).get('key')));
@@ -152,10 +163,14 @@ function KeyForm() {
       }}
     >
       <h1>Open the register</h1>
-      <label htmlFor="key">Your key</label>
-      <input id="key" name="key" type="password" autoComplete="off" required />
+      <label>
+        Your key
+        <input name="key" type="password" autoComplete="off" required />
+      </label>
       <p>Whoever runs the server gave you a key. It is forgotten when you close this tab.</p>
-      <button type="submit">Open</button>
+      <button type="submit" className="main start">
+        Open
+      </button>
     </form>
   );
 }

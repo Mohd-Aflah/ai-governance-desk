@@ -4,9 +4,13 @@ Keep a register of the AI systems in a company, answer a short questionnaire on 
 
 > **This is an aid, not legal advice. No lawyer has reviewed these rules.** Check important decisions with one.
 
-![AI Governance Desk screenshot](docs/screenshot.png)
+![The register with ratings and dates](docs/pictures/register.png)
 
-**Live demo:** https://governance.aflah.xyz/
+**Live:** https://governance.aflah.xyz/ · **Documentation:** https://governance.aflah.xyz/documentation/
+
+| Duties of one system, with article and reason | The questionnaire with the rating so far | Worked cases run in the page, dark theme | Documentation in the site |
+|---|---|---|---|
+| ![Duties of one system, with article and reason](docs/pictures/obligations.png) | ![The questionnaire with the rating so far](docs/pictures/assessment.png) | ![Worked cases run in the page, dark theme](docs/pictures/worked-cases-dark.png) | ![Documentation in the site](docs/pictures/documentation.png) |
 
 ## Features
 
@@ -40,17 +44,17 @@ dotnet test --project tests/Governance.Tests
 cd web && npm install && npm test
 ```
 
-GitHub runs both on every push: 114 C# tests and 15 page tests, all passing on 29 December 2026. Among them, all 68 worked cases agree with the outcome worked out beforehand from the article each one names. GitHub also starts the server and opens its page. Adding a file and refusing an outdated edit were also tried once in Chrome against the running server.
+GitHub runs both on every push: 114 C# tests and 15 page tests, all passing on 29 December 2026. Among them, all 68 worked cases agree with the outcome worked out beforehand from the article each one names. GitHub also starts the server and opens its page. Adding a file and refusing an outdated edit were also tried once in Chrome against the running server, before the page was rebuilt on 30 December 2026.
 
 ## How it works
+
+![Architecture of AI Governance Desk](docs/architecture.svg)
 
 1. The questions, rules and sources are data files in `src/Governance.Core/Law`. Each rule has a short condition, such as `eu and annex3=credit and not exempt`, with its article, start date and source.
 2. A condition is yes, no or unsure. An open answer makes a rule unsure only if it could still change the outcome.
 3. The rating is the most serious level among the rules that apply or may still apply.
 4. The conditions report which answers decided them, and the page shows these as the reason.
 5. The same C# library runs on the server and, compiled to WebAssembly, in the browser demo.
-
-More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 
 ## Limits
 
@@ -64,12 +68,26 @@ More detail is in [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md).
 - Everyone with a key can read and change every file. There are no roles, and the history can be edited by anyone with access to the database file
 - The server has been tested with automatic tests, not with a real team. It has no encryption of its own, so put it behind HTTPS before you use it on a network
 
+## Documentation
+
+| Page | What it answers |
+|---|---|
+| [Overview](https://governance.aflah.xyz/documentation/overview/) | What the desk does and how it reaches a rating. |
+| [Ratings](https://governance.aflah.xyz/documentation/ratings/) | What the five ratings mean, and what happens while an answer is open. |
+| [Run it](https://governance.aflah.xyz/documentation/run/) | Use the page as it is, or share one register in a team. |
+| [Server](https://governance.aflah.xyz/documentation/server/) | Every address and setting of the server. |
+| [Changing a rule](https://governance.aflah.xyz/documentation/rules/) | How the rules are written, and how to change one when the law changes. |
+| [Code and tests](https://governance.aflah.xyz/documentation/code/) | Where everything is, how to test it, and a fault that the tests found. |
+| [Limits and licence](https://governance.aflah.xyz/documentation/limits/) | What the desk does not do, whose work is used and under which licence. |
+
+The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
+
 ## Credits
 
+- Typeface [Public Sans](https://github.com/uswds/public-sans), SIL Open Font Licence, and icons from [Phosphor](https://phosphoricons.com), MIT
 - EU law: [EUR-Lex](https://eur-lex.europa.eu), © European Union. Only the texts in the Official Journal are authentic
 - Indian law and guidance: [Ministry of Electronics and Information Technology](https://www.meity.gov.in) and [Press Information Bureau](https://www.pib.gov.in)
 - [.NET and Entity Framework Core](https://github.com/dotnet), [React](https://react.dev), [Vite](https://vite.dev), [Vitest](https://vitest.dev), MIT Licence, and [xUnit](https://xunit.net), Apache 2.0
-- Typeface: Archivo, SIL Open Font Licence
 - The rules are paraphrased. All sample systems, teams and suppliers are invented
 
 ## Support

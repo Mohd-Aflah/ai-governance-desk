@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "site": "node ../site/build.mjs",
     "dev": "vite",
     "engine": "dotnet publish ../src/Governance.Browser -c Release -o ../artifacts/engine && node copy-engine.mjs",
     "build": "tsc --noEmit && vite build",
@@ -11,7 +12,6 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^5.2.8",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
@@ -19,6 +19,7 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.4.0",
+    "marked": "^18.4.5",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"

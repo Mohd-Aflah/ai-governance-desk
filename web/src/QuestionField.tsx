@@ -12,12 +12,12 @@ interface Props {
 export function QuestionField({ question, chosen, onChange }: Props) {
   const options = [...question.options, { id: 'unsure', label: 'Unsure', help: undefined }];
   return (
-    <fieldset className={chosen.length === 0 ? 'unanswered' : undefined}>
+    <fieldset>
       <legend>{question.text}</legend>
-      {question.help && <p className="help">{question.help}</p>}
-      {question.multi && <p className="help">Choose all that fit.</p>}
+      {question.help && <p className="quiet small">{question.help}</p>}
+      {question.multi && <p className="quiet small">Choose all that fit.</p>}
       {options.map(({ id, label, help }) => (
-        <label key={id} className="choice">
+        <label key={id} className="tick">
           <input
             type={question.multi ? 'checkbox' : 'radio'}
             name={question.id}

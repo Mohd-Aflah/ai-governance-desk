@@ -1,5 +1,4 @@
 // AI Governance Desk. Copyright (c) 2026 Mohammed Aflah.
-import '@fontsource-variable/archivo/standard.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
@@ -13,7 +12,7 @@ const openDesk =
     ? async () => browserDesk(await loadEngine(), localStorage, samples)
     : async () => serverDesk();
 
-createRoot(document.getElementById('root')!).render(
+createRoot(document.getElementById('main')!).render(
   <StrictMode>
     <App openDesk={openDesk} />
   </StrictMode>,

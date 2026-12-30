@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://governance.aflah.xyz/sitemap.xml

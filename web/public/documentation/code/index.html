@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" style="--h:245">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code and tests | AI Governance Desk</title>
+<meta name="description" content="Where everything is, how to test it, and a fault that the tests found.">
+<meta name="author" content="Mohammed Aflah">
+<link rel="canonical" href="https://governance.aflah.xyz/documentation/code/">
+<meta property="og:title" content="Code and tests | AI Governance Desk"><meta property="og:description" content="Where everything is, how to test it, and a fault that the tests found."><meta property="og:image" content="https://governance.aflah.xyz/kit/preview.png">
+<link rel="icon" href="../../kit/icon.svg">
+<link rel="stylesheet" href="../../kit/kit.css">
+<script src="../../kit/kit.js"></script>
+</head>
+<body class="frame">
+<a class="skip" href="#main">Skip to the page</a>
+<div class="topbar"><a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> AI Governance Desk</a><button class="btn" type="button" data-menu aria-expanded="false" aria-controls="menu">Menu</button></div>
+<div class="side" id="menu">
+  <a class="brand" href="../../"><img src="../../kit/icon.svg" alt="" width="30" height="30"> AI Governance Desk</a>
+  <nav aria-label="Main">
+    <div><p>Desk</p><a href="../../" data-for="register"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM40,112H80v32H40Zm56,0H216v32H96ZM216,64V96H40V64ZM40,160H80v32H40Zm176,32H96V160H216v32Z"/></svg> Register</a><a href="../../#assessment" data-for="assessment"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M224,128a8,8,0,0,1-8,8H128a8,8,0,0,1,0-16h88A8,8,0,0,1,224,128ZM128,72h88a8,8,0,0,0,0-16H128a8,8,0,0,0,0,16Zm88,112H128a8,8,0,0,0,0,16h88a8,8,0,0,0,0-16ZM82.34,42.34,56,68.69,45.66,58.34A8,8,0,0,0,34.34,69.66l16,16a8,8,0,0,0,11.32,0l32-32A8,8,0,0,0,82.34,42.34Zm0,64L56,132.69,45.66,122.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Zm0,64L56,196.69,45.66,186.34a8,8,0,0,0-11.32,11.32l16,16a8,8,0,0,0,11.32,0l32-32a8,8,0,0,0-11.32-11.32Z"/></svg> Assessment</a><a href="../../#obligations" data-for="obligations"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z"/></svg> Obligations</a><a href="../../#paper" data-for="paper"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Zm-32-80a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,136Zm0,32a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h64A8,8,0,0,1,168,168Z"/></svg> Audit paper</a></div>
+    <div><p>Basis</p><a href="../../#cases" data-for="cases"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.69,199.77,160,96.92V40h8a8,8,0,0,0,0-16H88a8,8,0,0,0,0,16h8V96.92L34.31,199.77A16,16,0,0,0,48,224H208a16,16,0,0,0,13.72-24.23ZM110.86,103.25A7.93,7.93,0,0,0,112,99.14V40h32V99.14a7.93,7.93,0,0,0,1.14,4.11L183.36,167c-12,2.37-29.07,1.37-51.75-10.11-15.91-8.05-31.05-12.32-45.22-12.81ZM48,208l28.54-47.58c14.25-1.74,30.31,1.85,47.82,10.72,19,9.61,35,12.88,48,12.88a69.89,69.89,0,0,0,19.55-2.7L208,208Z"/></svg> Worked cases</a><a href="../../#sources" data-for="sources"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg> Sources and limits</a></div>
+    <div><p>Read</p><a href="../../documentation/" aria-current="page"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232,48H160a40,40,0,0,0-32,16A40,40,0,0,0,96,48H24a8,8,0,0,0-8,8V200a8,8,0,0,0,8,8H96a24,24,0,0,1,24,24,8,8,0,0,0,16,0,24,24,0,0,1,24-24h72a8,8,0,0,0,8-8V56A8,8,0,0,0,232,48ZM96,192H32V64H96a24,24,0,0,1,24,24V200A39.81,39.81,0,0,0,96,192Zm128,0H160a39.81,39.81,0,0,0-24,8V88a24,24,0,0,1,24-24h64Z"/></svg> Documentation</a><a href="https://github.com/Mohd-Aflah/ai-governance-desk"><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M69.12,94.15,28.5,128l40.62,33.85a8,8,0,1,1-10.24,12.29l-48-40a8,8,0,0,1,0-12.29l48-40a8,8,0,0,1,10.24,12.3Zm176,27.7-48-40a8,8,0,1,0-10.24,12.3L227.5,128l-40.62,33.85a8,8,0,1,0,10.24,12.29l48-40a8,8,0,0,0,0-12.29ZM162.73,32.48a8,8,0,0,0-10.25,4.79l-64,176a8,8,0,0,0,4.79,10.26A8.14,8.14,0,0,0,96,224a8,8,0,0,0,7.52-5.27l64-176A8,8,0,0,0,162.73,32.48Z"/></svg> Code on GitHub</a></div>
+  </nav>
+  <footer>
+    <button class="btn small" type="button" data-theme-switch>Dark theme</button>
+    <span>An aid, not legal advice. The sample systems, teams and suppliers are invented.</span>
+    <span>© 2026 <a href="https://aflah.xyz">Mohammed Aflah</a><br><a href="mailto:support@aflah.xyz">support@aflah.xyz</a></span>
+  </footer>
+</div>
+<main id="main" tabindex="-1">
+<div class="docs">
+<aside aria-label="Documentation"><a href="../overview/">Overview</a><a href="../ratings/">Ratings</a><a href="../run/">Run it</a><a href="../server/">Server</a><a href="../rules/">Changing a rule</a><a href="../code/" aria-current="page">Code and tests</a><a href="../limits/">Limits and licence</a></aside>
+<article class="prose">
+<h1>Code and tests</h1>
+<p class="lead">Where everything is, how to test it, and a fault that the tests found.</p>
+<h2 id="files">Files</h2>
+<div class="scroll"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><code>src/Governance.Core/Law/questions.json</code></td><td>The questionnaire, and when each question is asked</td></tr><tr><td><code>src/Governance.Core/Law/rules.json</code></td><td>The rules, with article, dates, fines and notes</td></tr><tr><td><code>src/Governance.Core/Law/sources.json</code></td><td>The sources, the day they were checked, open points and gaps</td></tr><tr><td><code>src/Governance.Core/Condition.cs</code>, <code>ConditionParser.cs</code></td><td>The conditions and how they are read</td></tr><tr><td><code>src/Governance.Core/Assessor.cs</code></td><td>Works out the rating, the duties and the reasons</td></tr><tr><td><code>src/Governance.Core/Register.cs</code></td><td>Checks and saves changes, and writes the history</td></tr><tr><td><code>src/Governance.Core/AuditPaper.cs</code></td><td>The full record of one system</td></tr><tr><td><code>src/Governance.Api/</code></td><td>The server, with SQLite</td></tr><tr><td><code>src/Governance.Browser/</code></td><td>Lets the demo page call the library in the browser</td></tr><tr><td><code>cases/worked-cases.json</code></td><td>The worked cases, used by the tests and by the page</td></tr><tr><td><code>web/</code></td><td>The React pages</td></tr><tr><td><code>site/</code></td><td>Menu, address and chapters of the web page, and <code>build.mjs</code>, which writes the documentation pages</td></tr></tbody></table></div>
+
+<h2 id="test-it">Test it</h2>
+<pre><code class="language-bash">dotnet test --project tests/Governance.Tests
+cd web &amp;&amp; npm install &amp;&amp; npm test
+</code></pre>
+<p>GitHub runs both on every push: 114 C# tests and 15 page tests, all passing on 29 December 2026. Among them, all 68 worked cases agree with the outcome worked out beforehand from the article each one names. GitHub also starts the server and opens its page. Adding a file and refusing an outdated edit were also tried once in Chrome against the running server, before the page was rebuilt on 30 December 2026.</p>
+
+<h2 id="a-fault-that-the-worked-cases-found">A fault that the worked cases found</h2>
+<p>On the first run, 56 of the 61 worked cases written by then agreed. In the other five, the rating was too high. Questions that were never asked counted as unsure, so a system that makes no content was told it may have to label deep fakes. Skipped questions now count as &quot;no&quot;. The expected results were not changed. Seven more cases were added later, so that every rule appears in at least one.</p>
+
+<p class="next"><a href="../rules/">Back: Changing a rule</a><a href="../limits/">Next: Limits and licence</a></p>
+</article>
+</div>
+</main>
+</body>
+</html>
