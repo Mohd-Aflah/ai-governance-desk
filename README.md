@@ -85,7 +85,7 @@ The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATIO
 
 ## Credits
 
-- Typeface [Public Sans](https://github.com/uswds/public-sans), SIL Open Font Licence, and icons from [Phosphor](https://phosphoricons.com), MIT
+- Typefaces: see `web/public/kit/FONTS.md`. Icons: [Phosphor](https://phosphoricons.com), MIT Licence
 - EU law: [EUR-Lex](https://eur-lex.europa.eu), © European Union. Only the texts in the Official Journal are authentic
 - Indian law and guidance: [Ministry of Electronics and Information Technology](https://www.meity.gov.in) and [Press Information Bureau](https://www.pib.gov.in)
 - [.NET and Entity Framework Core](https://github.com/dotnet), [React](https://react.dev), [Vite](https://vite.dev), [Vitest](https://vitest.dev), MIT Licence, and [xUnit](https://xunit.net), Apache 2.0

@@ -4,6 +4,7 @@
   "url": "https://governance.aflah.xyz/",
   "repo": "https://github.com/Mohd-Aflah/ai-governance-desk",
   "hue": 245,
+  "theme": "light",
   "note": "An aid, not legal advice. The sample systems, teams and suppliers are invented.",
   "packages": "web",
   "out": "web/public",
