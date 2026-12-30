@@ -33,6 +33,7 @@
     { "slug": "server", "title": "Server", "lead": "Every address and setting of the server.", "parts": [["docs/DOCUMENTATION.md", "The server"]] },
     { "slug": "rules", "title": "Changing a rule", "lead": "How the rules are written, and how to change one when the law changes.", "parts": [["docs/DOCUMENTATION.md", "Changing a rule"]] },
     { "slug": "code", "title": "Code and tests", "lead": "Where everything is, how to test it, and a fault that the tests found.", "parts": [["docs/DOCUMENTATION.md", "Files"], ["README.md", "Test it"], ["docs/DOCUMENTATION.md", "A fault that the worked cases found"]] },
+    { "slug": "paper", "title": "Research paper", "lead": "Yes, no and unsure: a rule-based aid for the EU AI Act and Indian data protection law.", "parts": [["docs/PAPER.md", null], ["docs/PAPER.md", "Abstract"], ["docs/PAPER.md", "Introduction"], ["docs/PAPER.md", "Related work"], ["docs/PAPER.md", "Data"], ["docs/PAPER.md", "Method"], ["docs/PAPER.md", "Experiments"], ["docs/PAPER.md", "Results"], ["docs/PAPER.md", "Discussion"], ["docs/PAPER.md", "Limits"], ["docs/PAPER.md", "Ethics and safe use"], ["docs/PAPER.md", "Reproducing this work"], ["docs/PAPER.md", "References"]] },
     { "slug": "limits", "title": "Limits and licence", "lead": "What the desk does not do, whose work is used and under which licence.", "parts": [["README.md", "Limits"], ["README.md", "Credits"], ["README.md", "Licence and copyright"], ["docs/DOCUMENTATION.md", "Support"]] }
   ]
 }

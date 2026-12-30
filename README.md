@@ -6,7 +6,7 @@ Keep a register of the AI systems in a company, answer a short questionnaire on 
 
 ![The register with ratings and dates](docs/pictures/register.png)
 
-**Live:** https://governance.aflah.xyz/ · **Documentation:** https://governance.aflah.xyz/documentation/
+**Live:** https://governance.aflah.xyz/ · **Documentation:** https://governance.aflah.xyz/documentation/ · **Paper:** [docs/PAPER.md](docs/PAPER.md)
 
 | Duties of one system, with article and reason | The questionnaire with the rating so far | Worked cases run in the page, dark theme | Documentation in the site |
 |---|---|---|---|
@@ -79,6 +79,7 @@ GitHub runs both on every push: 114 C# tests and 15 page tests, all passing on 2
 | [Changing a rule](https://governance.aflah.xyz/documentation/rules/) | How the rules are written, and how to change one when the law changes. |
 | [Code and tests](https://governance.aflah.xyz/documentation/code/) | Where everything is, how to test it, and a fault that the tests found. |
 | [Limits and licence](https://governance.aflah.xyz/documentation/limits/) | What the desk does not do, whose work is used and under which licence. |
+| [Research paper](https://governance.aflah.xyz/documentation/paper/) | Question, method, data, results, failures and references. |
 
 The pages are built from this file and [docs/DOCUMENTATION.md](docs/DOCUMENTATION.md) by `node site/build.mjs`, and the tests fail when they are out of date.
 

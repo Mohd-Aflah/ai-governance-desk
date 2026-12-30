@@ -16,6 +16,7 @@
 | `cases/worked-cases.json` | The worked cases, used by the tests and by the page |
 | `web/` | The React pages |
 | `site/` | Menu, address and chapters of the web page, and `build.mjs`, which writes the documentation pages |
+| `docs/PAPER.md` | The research paper: question, method, data, results, limits and references |
 
 ## Ratings
 
