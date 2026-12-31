@@ -62,6 +62,8 @@ public sealed class RegistrarTests
     [InlineData("what", "system", "model")]
     [InlineData("market", "eu", "none")]
     [InlineData("market", "eu", "eu")]
+    [InlineData("market", "none", "unsure")]
+    [InlineData("what", "system", "unsure")]
     public void Refuses_an_impossible_answer(string question, params string[] options)
     {
         var details = Details() with { Answers = new() { [question] = options } };
@@ -76,6 +78,73 @@ public sealed class RegistrarTests
         var details = Details() with { Name = " ", Purpose = new string('x', 1001), Status = "lost" };
         var problems = Registrar.Check(details);
         Assert.Equal(["name", "purpose", "status"], problems.Keys.Order());
+    }
+
+    [Fact]
+    public void Accepts_text_of_the_longest_length_and_refuses_one_character_more()
+    {
+        var longest = Details() with
+        {
+            Name = new string('n', 120),
+            Owner = new string('o', 120),
+            Supplier = new string('s', 120),
+            Purpose = new string('p', 1000),
+        };
+        var longer = longest with
+        {
+            Name = new string('n', 121),
+            Owner = new string('o', 121),
+            Supplier = new string('s', 121),
+        };
+
+        Assert.Empty(Registrar.Check(longest));
+        Assert.Equal(["name", "owner", "supplier"], Registrar.Check(longer).Keys.Order());
+    }
+
+    [Fact]
+    public void Needs_an_owner_but_no_supplier_or_purpose()
+    {
+        var bare = Details() with { Owner = "  ", Supplier = "", Purpose = "" };
+        Assert.Equal(["owner"], Registrar.Check(bare).Keys.Order());
+    }
+
+    [Fact]
+    public void Leaves_answers_to_hidden_questions_out_of_the_file_and_the_history()
+    {
+        var details = Details() with
+        {
+            Answers = new() { ["what"] = ["neither"], ["market"] = ["none"], ["banned"] = ["social-score"] },
+        };
+
+        var result = Registrar.Save(null, 1, new SaveRequest(0, details), "Asha", Now);
+
+        Assert.Equal(SaveStatus.Saved, result.Status);
+        Assert.Equal(["market", "what"], result.File!.Details.Answers.Keys.Order());
+        Assert.DoesNotContain(result.Change!.Fields, field => field.Label == "Banned practice");
+        Assert.Equal(Level.NotCovered, result.Change.Level);
+    }
+
+    [Fact]
+    public void Treats_a_cleared_answer_as_no_answer()
+    {
+        var first = Registrar.Save(null, 1, new SaveRequest(0, Details()), "Asha", Now).File;
+        var cleared = Details() with { Answers = new() { ["what"] = ["system"], ["market"] = [] } };
+
+        Assert.Equal(SaveStatus.Unchanged, Registrar.Save(first, 1, new SaveRequest(1, cleared), "Asha", Now).Status);
+    }
+
+    [Fact]
+    public void Keeps_unsure_beside_other_answers_and_puts_it_last()
+    {
+        var details = Details() with
+        {
+            Answers = new() { ["what"] = ["system"], ["market"] = ["unsure", "india", "eu"] },
+        };
+
+        var result = Registrar.Save(null, 1, new SaveRequest(0, details), "Asha", Now);
+
+        Assert.Equal("eu india unsure", string.Join(' ', result.File!.Details.Answers["market"]));
+        Assert.True(result.Change!.NeedsReview);
     }
 
     [Fact]

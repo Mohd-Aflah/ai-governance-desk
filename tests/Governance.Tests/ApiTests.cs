@@ -54,6 +54,47 @@ public sealed class ApiTests : IDisposable
         Assert.Throws<InvalidOperationException>(() => ApiKeys.Parse(setting));
 
     [Fact]
+    public void Finds_the_holder_of_a_key_and_nobody_for_any_other()
+    {
+        var keys = ApiKeys.Parse(" asha = 1234567890123456 ; ravi=key=with=signs-01 ;");
+
+        Assert.Equal("asha", keys.FindName("1234567890123456"));
+        Assert.Equal("ravi", keys.FindName("key=with=signs-01"));
+        Assert.Null(keys.FindName("123456789012345"));
+        Assert.Null(keys.FindName("1234567890123456 "));
+        Assert.Null(keys.FindName(""));
+        Assert.Null(keys.FindName(null));
+    }
+
+    [Fact]
+    public void Takes_a_key_of_sixteen_characters_and_a_name_of_sixty_and_nothing_past_them()
+    {
+        var name = new string('a', 60);
+
+        Assert.Equal(name, ApiKeys.Parse($"{name}=1234567890123456").FindName("1234567890123456"));
+        Assert.Throws<InvalidOperationException>(() => ApiKeys.Parse($"{name}a=1234567890123456"));
+        Assert.Throws<InvalidOperationException>(() => ApiKeys.Parse("asha=123456789012345"));
+        Assert.Throws<InvalidOperationException>(() => ApiKeys.Parse("=1234567890123456"));
+    }
+
+    [Fact]
+    public async Task Gives_the_catalogue_without_a_key_and_nothing_else()
+    {
+        var catalogue = await Client(null).GetFromJsonAsync("/api/catalogue", CoreJson.Default.Catalogue);
+
+        Assert.Contains("not legal advice", catalogue!.Notice);
+        Assert.Equal(Lawbook.Current.Rules.Rules.Length, catalogue.Rules);
+        string[] closed = ["/api", "/api/catalogue/", "/API/Systems", "/api/systems/1"];
+        foreach (var path in closed)
+        {
+            Assert.Equal(HttpStatusCode.Unauthorized, (await Client(null).GetAsync(path)).StatusCode);
+        }
+        var answers = new Dictionary<string, string[]> { ["what"] = ["neither"] };
+        var rating = await Client(null).PostAsJsonAsync("/api/assess", answers);
+        Assert.Equal(HttpStatusCode.Unauthorized, rating.StatusCode);
+    }
+
+    [Fact]
     public async Task Saves_a_system_and_returns_its_paper_with_the_key_holder_as_author()
     {
         var added = await Post(Client(Asha), Request(0));
@@ -63,6 +104,34 @@ public sealed class ApiTests : IDisposable
         Assert.Equal(1, added.File.Version);
         Assert.Equal("CV screening", paper!.File.Details.Name);
         Assert.Equal("Asha", Assert.Single(paper.History).Who);
+    }
+
+    [Fact]
+    public async Task Lists_every_system_with_its_rating()
+    {
+        await Post(Client(Asha), Request(0));
+        await Post(Client(Asha), Request(0, "Risk team"));
+
+        var entries = await Client(Ravi).GetFromJsonAsync("/api/systems", CoreJson.Default.RegisterEntryArray);
+
+        Assert.NotNull(entries);
+        Assert.Equal([1, 2], entries.Select(entry => entry.File.Number));
+        Assert.Equal(["People team", "Risk team"], entries.Select(entry => entry.File.Details.Owner));
+        Assert.All(entries, entry => Assert.True(entry.Assessment.NeedsReview));
+    }
+
+    [Fact]
+    public async Task Answers_a_save_that_changes_nothing_without_adding_to_the_history()
+    {
+        var number = (await Post(Client(Asha), Request(0))).File!.Number;
+
+        var response = await Put(Client(Ravi), number, Request(1));
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var answer = await response.Content.ReadFromJsonAsync(CoreJson.Default.SaveResult);
+        Assert.Equal((SaveStatus.Unchanged, 1), (answer!.Status, answer.File!.Version));
+        var paper = await Client(Asha).GetFromJsonAsync($"/api/systems/{number}", CoreJson.Default.AuditPaper);
+        Assert.Equal("Asha", Assert.Single(paper!.History).Who);
     }
 
     [Fact]

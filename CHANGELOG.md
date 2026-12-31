@@ -8,6 +8,12 @@ No version has been released yet. The earlier entries are taken from the commits
 
 ### Added
 
+- Tests that `not` binds tightest, then `and`, then `or`
+- Tests that a question depends only on questions above it, and that rules and choices are named once
+- Tests that a rule with an unknown fine or note is refused, and a fact that uses a fact below it
+- Tests for text of the longest length, a missing owner, answers to hidden questions, a cleared answer, and "unsure" beside other answers
+- Tests for the holder of a key, the shortest key and the longest name
+- Tests that only the catalogue needs no key, that the list shows every system with its rating, and that a save that changes nothing adds nothing to the history
 - Page tests for the requests to the server: the kept key, a refused save and a missing file
 - A page test that a visitor without a name is called "Visitor" and that a refused save is not kept in the browser
 - A page test that a day is listed once for each law, with rules that may apply, and without a duty that starts today
