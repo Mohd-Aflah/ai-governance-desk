@@ -8,6 +8,8 @@ const finding = (part: Partial<Finding>) =>
   ({ rule: 'r', regime: 'eu', kind: 'duty', certain: true, ...part }) as Finding;
 const result = (part: Partial<Assessment>) =>
   ({ level: 'high', confirmed: 'high', needsReview: false, findings: [], ...part }) as Assessment;
+const system = (number: number, findings: Finding[]) =>
+  ({ file: { number, details: { name: `S${number}`, status: 'in-use' } }, assessment: { findings } }) as unknown as Entry;
 
 describe('rating words', () => {
   it('never show the lower level while a higher one is possible', () => {
@@ -28,6 +30,13 @@ describe('choosing answers', () => {
     expect(choose(question(true), ['a', 'b'], 'none')).toEqual(['none']);
     expect(choose(question(true), ['none'], 'a')).toEqual(['a']);
     expect(choose(question(true), ['none'], 'none')).toEqual([]);
+  });
+
+  it('takes "unsure" beside other answers, but never beside "none"', () => {
+    expect(choose(question(true), ['a'], 'unsure')).toEqual(['a', 'unsure']);
+    expect(choose(question(true), ['none'], 'unsure')).toEqual(['unsure']);
+    expect(choose(question(true), ['a', 'unsure'], 'none')).toEqual(['none']);
+    expect(choose(question(false), ['yes'], 'unsure')).toEqual(['unsure']);
   });
 });
 
@@ -64,6 +73,23 @@ describe('dates', () => {
       ['2027-12-02', [1, 2]],
     ]);
   });
+
+  it('list a day once for each law, with rules that may apply, and without a duty that starts today', () => {
+    const days = diary(
+      [
+        system(1, [
+          finding({ starts: '2027-05-13' }),
+          finding({ starts: '2027-05-13', regime: 'dpdp', certain: false }),
+          finding({ starts: '2026-12-29' }),
+        ]),
+      ],
+      '2026-12-29',
+    );
+    expect(days.map(({ date, regime }) => [date, regime])).toEqual([
+      ['2027-05-13', 'eu'],
+      ['2027-05-13', 'dpdp'],
+    ]);
+  });
 });
 
 describe('worked cases', () => {
@@ -81,5 +107,14 @@ describe('worked cases', () => {
   it('name every difference', () => {
     const wrong = result({ level: 'duties', needsReview: true, findings: [finding({ rule: 'x' })] });
     expect(differences(expected, wrong)).toHaveLength(5);
+  });
+
+  it('differ when a rule that should be open is certain or missing', () => {
+    const open = { level: 'prohibited', confirmed: 'general', needsReview: true, possible: ['r'] } as WorkedCase;
+    const answer = (findings: Finding[]) =>
+      result({ level: 'prohibited', confirmed: 'general', needsReview: true, findings });
+    expect(differences(open, answer([finding({ certain: false })]))).toEqual([]);
+    expect(differences(open, answer([finding({ certain: true })]))).toEqual(['r should be open.']);
+    expect(differences(open, answer([]))).toEqual(['r should be open.']);
   });
 });

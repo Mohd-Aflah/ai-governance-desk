@@ -1,7 +1,7 @@
 // AI Governance Desk. Copyright (c) 2026 Mohammed Aflah.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { browserDesk, clearFiles, keepName, type Engine } from './browserDesk';
-import { KeyRefused, serverDesk } from './desk';
+import { KeyRefused, keepKey, serverDesk } from './desk';
 import type { SaveRequest, SystemFile } from './types';
 
 function memoryStorage(): Storage {
@@ -77,6 +77,23 @@ describe('the desk in the browser', () => {
     await expect(desk.open(9)).rejects.toThrow('no file');
     await expect(desk.save(9, request(0))).rejects.toThrow('no file');
   });
+
+  it('calls a visitor without a name "Visitor" and keeps nothing that was refused', async () => {
+    const storage = memoryStorage();
+    const strict: Engine = {
+      ...engine,
+      Save: (current, number, wanted, who) =>
+        (JSON.parse(wanted) as SaveRequest).details.name
+          ? engine.Save(current, number, wanted, who)
+          : '{"status":"invalid","problems":{"name":["Fill this in."]}}',
+    };
+    const desk = browserDesk(strict, storage, []);
+    keepName(storage, '   ');
+    expect((await desk.save(null, request(0, ''))).status).toBe('invalid');
+    expect(await desk.list()).toEqual([]);
+    await desk.save(null, request(0));
+    expect((await desk.open(1)).history).toEqual([{ version: 1, who: 'Visitor' }]);
+  });
 });
 
 describe('the desk on the server', () => {
@@ -102,5 +119,30 @@ describe('the desk on the server', () => {
   it('reports a failure of the server', async () => {
     answer(500);
     await expect(serverDesk().list()).rejects.toThrow('error 500');
+  });
+
+  it('sends the kept key and the request as JSON', async () => {
+    answer(200, { status: 'saved' });
+    keepKey('asha-test-key-0001');
+    await serverDesk().save(null, request(0));
+    const [address, sent] = vi.mocked(fetch).mock.calls[0];
+    expect(address).toBe('/api/systems');
+    expect(sent).toMatchObject({
+      method: 'POST',
+      headers: { 'X-Api-Key': 'asha-test-key-0001', 'Content-Type': 'application/json' },
+    });
+    expect(JSON.parse(sent!.body as string)).toEqual(request(0));
+  });
+
+  it('returns a refused save as a result, not as a failure', async () => {
+    const refused = { status: 'invalid', problems: { name: ['Fill this in.'] } };
+    answer(400, refused);
+    expect(await serverDesk().save(null, request(0, ''))).toEqual(refused);
+    expect(await serverDesk().save(1, request(1, ''))).toEqual(refused);
+  });
+
+  it('reports a file that is not there', async () => {
+    answer(404);
+    await expect(serverDesk().open(9)).rejects.toThrow('no file');
   });
 });
